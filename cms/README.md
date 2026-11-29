@@ -1,11 +1,18 @@
 # Sanity case study pilot
 
-The Luxury Residence page can read its title, category, summary, and overview from a single published Sanity document. The route, hero image, and project listing stay in the website. The site uses its existing copy when Sanity is unavailable or unconfigured. Vercel production always uses the existing copy.
+The Luxury Residence case study and its Engineering Projects card share the title, category, and summary from one published Sanity document. The case-study page also reads its overview from Sanity. The website controls the project URL, photography, and card placement. Vercel production and previews with unavailable Sanity content use the website's existing copy.
 
-1. Create a Sanity Studio using a public dataset such as `preview`. Use a separate Studio directory. Add `caseStudy.mjs` from this folder to the Studio and register its default export in the Studio's `schema.types` array.
-2. From the Studio directory, import `luxury-residence.ndjson` using `npx sanity dataset import <absolute-path-to-luxury-residence.ndjson> preview`. The import is public, so use only approved website copy and assets.
-3. Set `SANITY_PROJECT_ID` and `SANITY_DATASET` in `.env.local` or in the Vercel Preview environment for the pilot branch. Use the project ID and dataset from step 1. No access token is needed. Redeploy the preview after adding the variables.
-4. Open `/projects/luxury-residence` on the preview. Edit the summary in Studio, publish it, then reload after the 60-second revalidation window. A request to a stale page may trigger revalidation before a following reload shows the change.
+## Edit Luxury Residence
 
-- [Sanity Studio setup](https://www.sanity.io/docs/setting-up-your-studio)
-- [Sanity dataset import](https://www.sanity.io/docs/cli-reference/dataset)
+From the repository root, use Node.js 22.12 or later and run:
+
+```powershell
+npm.cmd --prefix cms ci
+npm.cmd --prefix cms run dev
+```
+
+Open [Visio Sonics Studio](http://localhost:3333), sign in to Sanity, then open **Case studies → Luxury Residence**. Edit the copy and select **Publish**. The dataset is public, so publish only copy approved for public viewing.
+
+In a preview build of this branch, open `/projects` and `/projects/luxury-residence` to see the result. The preview revalidates after 60 seconds. If the old copy appears on the first reload after that window, reload again once Vercel has refreshed it. The Studio writes to `bhdds6xi/production`, which is a Sanity dataset name. The live website on Vercel does not read this case study from Sanity.
+
+- [Sanity Studio development](https://www.sanity.io/docs/studio/development)

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { featuredProjects } from "@/lib/content/projects";
+import { getPublishedCaseStudyCopy, sanityCaseStudySlug } from "@/lib/content/sanityCaseStudy";
 
 import {
   Container,
@@ -11,7 +12,19 @@ import {
 
 import { Card } from "@/components/ui";
 
-export default function FeaturedProjects() {
+export default async function FeaturedProjects() {
+  const copy = await getPublishedCaseStudyCopy();
+  const items = featuredProjects.items.map((project) => {
+    if (!copy || project.href !== `/projects/${sanityCaseStudySlug}`) return project;
+
+    return {
+      ...project,
+      title: copy.title ?? project.title,
+      category: copy.category ?? project.category,
+      description: copy.summary ?? project.description,
+    };
+  });
+
   return (
     <Section spacing="editorial">
       <Container>
@@ -24,7 +37,7 @@ export default function FeaturedProjects() {
 
         <div className="mt-16 grid gap-10 lg:grid-cols-3">
 
-          {featuredProjects.items.map((project) => (
+          {items.map((project) => (
 
             <Card key={project.id}>
 

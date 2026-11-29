@@ -1,23 +1,25 @@
 import { caseStudies } from "./caseStudies";
 
-const pilotSlug = "luxury-residence";
-const query = `*[_type == "caseStudy" && slug.current == $slug][0]{title, category, summary, challenge}`;
+export const sanityCaseStudySlug = "luxury-residence";
+const documentId = "caseStudy-luxury-residence";
+const query = `*[_id == $id && _type == "caseStudy" && slug.current == $slug][0]{title, category, summary, challenge}`;
 const fields = ["title", "category", "summary", "challenge"] as const;
+type CaseStudyCopy = Partial<Record<(typeof fields)[number], string>>;
 
-export async function getCaseStudy(slug: string) {
-  const local = caseStudies.find((project) => project.slug === slug);
+export async function getPublishedCaseStudyCopy(): Promise<CaseStudyCopy | null> {
   const projectId = process.env.SANITY_PROJECT_ID;
   const dataset = process.env.SANITY_DATASET;
 
-  if (!local || slug !== pilotSlug || process.env.VERCEL_ENV === "production" ||
+  if (process.env.VERCEL_ENV === "production" ||
       !projectId || !/^[a-z0-9]+$/.test(projectId) ||
       !dataset || !/^[a-z0-9][a-z0-9_-]*$/.test(dataset)) {
-    return local;
+    return null;
   }
 
   const url = new URL(`https://${projectId}.api.sanity.io/v2025-02-19/data/query/${dataset}`);
   url.searchParams.set("query", query);
-  url.searchParams.set("$slug", JSON.stringify(slug));
+  url.searchParams.set("$id", JSON.stringify(documentId));
+  url.searchParams.set("$slug", JSON.stringify(sanityCaseStudySlug));
   url.searchParams.set("perspective", "published");
 
   try {
@@ -25,18 +27,26 @@ export async function getCaseStudy(slug: string) {
       next: { revalidate: 60 },
       signal: AbortSignal.timeout(4000),
     });
-    if (!response.ok) return local;
+    if (!response.ok) return null;
 
     const { result } = await response.json() as { result?: Partial<Record<typeof fields[number], unknown>> | null };
-    if (!result) return local;
+    if (!result) return null;
 
-    const project = { ...local };
+    const copy: CaseStudyCopy = {};
     for (const field of fields) {
       const value = result[field];
-      if (typeof value === "string" && value.trim()) project[field] = value.trim();
+      if (typeof value === "string" && value.trim()) copy[field] = value.trim();
     }
-    return project;
+    return copy;
   } catch {
-    return local;
+    return null;
   }
+}
+
+export async function getCaseStudy(slug: string) {
+  const local = caseStudies.find((project) => project.slug === slug);
+  if (!local || slug !== sanityCaseStudySlug) return local;
+
+  const copy = await getPublishedCaseStudyCopy();
+  return copy ? { ...local, ...copy } : local;
 }

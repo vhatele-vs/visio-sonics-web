@@ -1,4 +1,4 @@
-export default {
+const caseStudy = {
   name: "caseStudy",
   title: "Case study",
   type: "document",
@@ -10,3 +10,5 @@ export default {
     { name: "challenge", title: "Project overview", type: "text", validation: (rule) => rule.required() },
   ],
 };
+
+export default caseStudy;
