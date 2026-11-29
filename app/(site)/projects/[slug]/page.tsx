@@ -6,6 +6,10 @@ import EditorialIntro from "@/components/sections/EditorialIntro";
 import CTASection from "@/components/ui/CTASection";
 
 import { caseStudies } from "@/lib/content/caseStudies";
+import { getCaseStudy } from "@/lib/content/sanityCaseStudy";
+import { cache } from "react";
+
+const loadCaseStudy = cache(getCaseStudy);
 
 type Props = {
   params: Promise<{
@@ -24,7 +28,7 @@ export async function generateMetadata({
 }: Props): Promise<Metadata> {
   const { slug } = await params;
 
-  const project = caseStudies.find((p) => p.slug === slug);
+  const project = await loadCaseStudy(slug);
 
   if (!project) {
     return {
@@ -44,7 +48,7 @@ export default async function ProjectPage({
 }: Props) {
   const { slug } = await params;
 
-  const project = caseStudies.find((p) => p.slug === slug);
+  const project = await loadCaseStudy(slug);
 
   if (!project) {
     notFound();
