@@ -29,3 +29,13 @@ export const contactSchema = z.object({
     .min(10, "Message is too short")
     .max(2000, "Message is too long"),
 });
+
+export const projectEnquirySchema = contactSchema.extend({
+  name: z.string().trim().pipe(contactSchema.shape.name),
+  email: z.string().trim().pipe(contactSchema.shape.email),
+  message: z.string().trim().pipe(contactSchema.shape.message),
+  location: z.string().trim().max(150).optional(),
+  timeline: z.string().trim().max(100).optional(),
+});
+
+export type ProjectEnquiry = z.infer<typeof projectEnquirySchema>;

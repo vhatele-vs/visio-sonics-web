@@ -1,0 +1,31 @@
+"use server";
+
+import { submitHubSpotProjectEnquiry } from "@/lib/hubspot/projectEnquiry";
+import { projectEnquirySchema } from "@/lib/validation/contactSchema";
+
+type SubmissionResult = { success: true } | { success: false; error: string };
+
+export async function submitProjectEnquiry(formData: FormData): Promise<SubmissionResult> {
+  if (formData.get("website")) return { success: true };
+
+  const parsed = projectEnquirySchema.safeParse({
+    name: formData.get("name"),
+    email: formData.get("email"),
+    phone: formData.get("phone") ?? undefined,
+    projectType: formData.get("projectType") ?? undefined,
+    location: formData.get("location") ?? undefined,
+    timeline: formData.get("timeline") ?? undefined,
+    message: formData.get("message"),
+  });
+
+  if (!parsed.success) {
+    return { success: false, error: "Please check your details and try again." };
+  }
+
+  if (await submitHubSpotProjectEnquiry(parsed.data)) return { success: true };
+
+  return {
+    success: false,
+    error: "We couldn’t confirm receipt of your enquiry. Please try again or use the contact details above.",
+  };
+}

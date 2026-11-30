@@ -1,3 +1,7 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { submitProjectEnquiry } from "@/app/actions/projectEnquiry";
 import { projectEnquiry } from "@/lib/content/contact";
 
 import {
@@ -15,6 +19,32 @@ const labelStyles =
   "mb-2 block text-sm tracking-wide text-muted";
 
 export default function ProjectEnquiry() {
+  const [pending, setPending] = useState(false);
+  const [status, setStatus] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+
+    const form = event.currentTarget;
+    setPending(true);
+    setStatus("");
+
+    try {
+      const result = await submitProjectEnquiry(new FormData(form));
+      if (result.success) {
+        form.reset();
+        setStatus("Thank you. We’ve received your project enquiry.");
+      } else {
+        setStatus(result.error);
+      }
+    } catch {
+      setStatus("We couldn’t confirm receipt of your enquiry. Please try again.");
+    } finally {
+      setPending(false);
+    }
+  }
+
   return (
     <Section id="project-enquiry" spacing="editorial">
       <Container size="narrow">
@@ -24,7 +54,8 @@ export default function ProjectEnquiry() {
           align="left"
         />
 
-        <form className="mt-20 space-y-10">
+        <form method="post" onSubmit={handleSubmit} className="mt-20 space-y-10">
+          <input name="website" type="text" autoComplete="off" tabIndex={-1} hidden />
           <div className="grid gap-x-8 gap-y-10 md:grid-cols-2">
             <div>
               <label htmlFor="name" className={labelStyles}>
@@ -36,6 +67,8 @@ export default function ProjectEnquiry() {
                 name="name"
                 type="text"
                 autoComplete="name"
+                minLength={2}
+                maxLength={100}
                 required
                 className={inputStyles}
               />
@@ -51,6 +84,7 @@ export default function ProjectEnquiry() {
                 name="email"
                 type="email"
                 autoComplete="email"
+                maxLength={254}
                 required
                 className={inputStyles}
               />
@@ -66,6 +100,7 @@ export default function ProjectEnquiry() {
                 name="phone"
                 type="tel"
                 autoComplete="tel"
+                maxLength={30}
                 className={inputStyles}
               />
             </div>
@@ -77,29 +112,29 @@ export default function ProjectEnquiry() {
 
               <select
                 id="project-type"
-                name="project-type"
+                name="projectType"
                 defaultValue=""
                 className={inputStyles}
               >
                 <option value="" disabled>
                   Select project type
                 </option>
-                <option value="luxury-residence">
+                <option value="Luxury Residence">
                   Luxury Residence
                 </option>
-                <option value="commercial">
+                <option value="Commercial">
                   Commercial
                 </option>
-                <option value="boardroom">
+                <option value="Boardroom">
                   Boardroom
                 </option>
-                <option value="hospitality">
+                <option value="Hospitality">
                   Hospitality
                 </option>
-                <option value="private-cinema">
+                <option value="Private Cinema">
                   Private Cinema
                 </option>
-                <option value="other">
+                <option value="Other">
                   Other
                 </option>
               </select>
@@ -114,6 +149,7 @@ export default function ProjectEnquiry() {
                 id="location"
                 name="location"
                 type="text"
+                maxLength={150}
                 className={inputStyles}
               />
             </div>
@@ -127,6 +163,7 @@ export default function ProjectEnquiry() {
                 id="timeline"
                 name="timeline"
                 type="text"
+                maxLength={100}
                 placeholder="e.g. Q1 2027"
                 className={inputStyles}
               />
@@ -143,6 +180,8 @@ export default function ProjectEnquiry() {
               name="message"
               rows={8}
               required
+              minLength={10}
+              maxLength={2000}
               placeholder="Tell us about your project, goals, timeline, and any requirements you would like us to understand."
               className={`${inputStyles} min-h-[220px] resize-y`}
             />
@@ -151,12 +190,17 @@ export default function ProjectEnquiry() {
           <div className="mt-12 border-t border-white/10 pt-10 pb-24">
             <Button
               type="submit"
+              disabled={pending}
               variant="primary"
               size="lg"
               className="min-w-[260px]"
             >
-              {projectEnquiry.submitLabel}
+              {pending ? "Submitting…" : projectEnquiry.submitLabel}
             </Button>
+
+            <p role="status" className={status ? "mt-4 text-sm text-white" : "sr-only"}>
+              {status}
+            </p>
 
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted">
               Once we receive your enquiry, our team will review your project
