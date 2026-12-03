@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, RotateCcw } from "lucide-react";
 
 type ExperienceSplitProps = {
   eyebrow: string;
@@ -25,9 +25,10 @@ export default function ExperienceSplit({
   reverse = false,
 }: ExperienceSplitProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const pausedByVisitor = useRef(false);
+  const hasStarted = useRef(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [hasEnded, setHasEnded] = useState(false);
 
   const showVideo = Boolean(video) && !videoFailed;
 
@@ -39,15 +40,15 @@ export default function ExperienceSplit({
     // browser autoplay policies permit playback.
     element.muted = true;
 
-    // Start playback as the video enters the viewport, and pause off-screen.
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) {
-          element.pause();
-        } else if (!reducedMotion.matches && !pausedByVisitor.current) {
-          element.play().catch(() => setIsPlaying(false));
-        }
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (reducedMotion.matches || hasStarted.current) return;
+
+        hasStarted.current = true;
+        element.play().catch(() => setIsPlaying(false));
       },
       { threshold: 0 },
     );
@@ -61,10 +62,10 @@ export default function ExperienceSplit({
     if (!element) return;
 
     if (element.paused) {
-      pausedByVisitor.current = false;
+      hasStarted.current = true;
+      if (element.ended) element.currentTime = 0;
       element.play().catch(() => setIsPlaying(false));
     } else {
-      pausedByVisitor.current = true;
       element.pause();
     }
   }
@@ -192,15 +193,21 @@ export default function ExperienceSplit({
                   ref={videoRef}
                   src={video}
                   muted
-                  loop
                   playsInline
                   preload="metadata"
                   disablePictureInPicture
                   aria-hidden="true"
                   tabIndex={-1}
                   onError={() => setVideoFailed(true)}
-                  onPlay={() => setIsPlaying(true)}
+                  onPlay={() => {
+                    setHasEnded(false);
+                    setIsPlaying(true);
+                  }}
                   onPause={() => setIsPlaying(false)}
+                  onEnded={() => {
+                    setIsPlaying(false);
+                    setHasEnded(true);
+                  }}
                   className="
                     absolute
                     inset-0
@@ -262,14 +269,16 @@ export default function ExperienceSplit({
                 <button
                   type="button"
                   onClick={togglePlayback}
-                  aria-label={isPlaying ? "Pause film" : "Play film"}
+                  aria-label={hasEnded ? "Replay film" : isPlaying ? "Pause film" : "Play film"}
                   className="
                     absolute
                     bottom-4
                     right-4
                     z-10
                     flex
-                    size-10
+                    h-10
+                    min-w-10
+                    gap-2
                     items-center
                     justify-center
                     rounded-full
@@ -278,6 +287,8 @@ export default function ExperienceSplit({
                     bg-black/40
                     text-white
                     backdrop-blur
+                    px-3
+                    text-xs
                     transition-colors
                     duration-300
                     hover:border-[var(--vs-accent)]
@@ -287,7 +298,9 @@ export default function ExperienceSplit({
                     focus-visible:ring-[var(--vs-accent)]
                   "
                 >
-                  {isPlaying ? (
+                  {hasEnded ? (
+                    <><RotateCcw size={15} aria-hidden="true" />Replay</>
+                  ) : isPlaying ? (
                     <Pause size={15} aria-hidden="true" />
                   ) : (
                     <Play size={15} aria-hidden="true" />
