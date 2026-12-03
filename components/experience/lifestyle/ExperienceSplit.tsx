@@ -40,26 +40,37 @@ export default function ExperienceSplit({
     element.muted = true;
 
     let inView = false;
-    let playPending = false;
+    let playRequest: Promise<void> | undefined;
 
     const startInView = () => {
-      if (!inView || document.hidden || hasStarted.current || playPending) return;
+      if (!inView || document.hidden || hasStarted.current || playRequest) return;
 
       // Let the browser start playback when it can, and request it directly too.
       element.autoplay = true;
-      playPending = true;
-      void element.play().catch(() => {
-        setIsPlaying(false);
+      const request = element.play();
+      playRequest = request;
+      void request.catch(() => {
+        if (playRequest === request && element.paused) setIsPlaying(false);
       }).finally(() => {
-        playPending = false;
+        if (playRequest === request) playRequest = undefined;
       });
     };
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry.isIntersecting;
-        if (!inView) element.autoplay = false;
-        startInView();
+      (entries) => {
+        inView = entries[entries.length - 1].isIntersecting;
+        if (inView) {
+          startInView();
+          return;
+        }
+
+        element.autoplay = false;
+        element.pause();
+        if (element.currentTime !== 0) element.currentTime = 0;
+        playRequest = undefined;
+        hasStarted.current = false;
+        setIsPlaying(false);
+        setHasEnded(false);
       },
       { threshold: 0 },
     );
@@ -217,16 +228,18 @@ export default function ExperienceSplit({
                   aria-hidden="true"
                   tabIndex={-1}
                   onError={() => setVideoFailed(true)}
-                  onPlay={() => {
+                  onPlaying={(event) => {
+                    if (event.currentTarget.paused) return;
+                    hasStarted.current = true;
+                    event.currentTarget.autoplay = false;
                     setHasEnded(false);
                     setIsPlaying(true);
                   }}
-                  onPlaying={(event) => {
-                    hasStarted.current = true;
-                    event.currentTarget.autoplay = false;
+                  onPause={(event) => {
+                    if (event.currentTarget.paused) setIsPlaying(false);
                   }}
-                  onPause={() => setIsPlaying(false)}
-                  onEnded={() => {
+                  onEnded={(event) => {
+                    if (!event.currentTarget.ended) return;
                     setIsPlaying(false);
                     setHasEnded(true);
                   }}
