@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "hubspot:setup": "node scripts/hubspot/setup-properties.mjs",
+    "hubspot:test": "node scripts/hubspot/test-enquiry.mjs"
   },
   "dependencies": {
     "@portabletext/react": "7.0.1",

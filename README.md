@@ -13,7 +13,22 @@ Useful checks: `npm run lint`, `npm run build`, and `npm.cmd --prefix cms run bu
 
 ## Enquiry form and HubSpot
 
-The `/contact` project enquiry form uses a Next.js Server Action and the HubSpot Forms API. Set `HUBSPOT_PORTAL_ID` and `HUBSPOT_PROJECT_ENQUIRY_FORM_ID` from the published form's embed code. Project type, location, and timeline are included in the **Share Your Vision** field. The published form labels the `lastname` contact property **Project Type**, so the website leaves that property out to preserve existing surnames. Confirm that a test submission appears in HubSpot and that the form notification arrives in Zoho Mail.
+The `/contact` project enquiry form uses a Next.js Server Action and the HubSpot CRM Contacts API. The private token is read only on the server as `HUBSPOT_ACCESS_TOKEN`. Use a HubSpot private app with the least privileges required, including `crm.objects.contacts.write`; never expose the token through a `NEXT_PUBLIC_` variable or client code.
+
+Create these HubSpot contact properties (the setup script does this for you):
+
+- `project_type` — dropdown with the six website options
+- `project_location` — single-line text
+- `project_timeline` — single-line text
+- `project_vision` — multi-line text
+
+```powershell
+# with HUBSPOT_ACCESS_TOKEN in .env.local
+node scripts/hubspot/setup-properties.mjs
+node scripts/hubspot/test-enquiry.mjs
+```
+
+The setup script creates the properties on contacts and deals; the test script creates a temporary contact, verifies every field, and removes it. The proposal workflow — deals, DocuGen, e-signature, Zoho Invoice, Resend — is documented in `docs/hubspot-docugen-workflow.md`.
 
 The form requires acknowledgement of the privacy notice before submission. The notice at `/privacy` is a starting disclosure, not a legal opinion or proof of POPIA compliance. Before launch, confirm actual hosting/subprocessor locations, lawful basis and purpose, retention/deletion process, cross-border safeguards, operator agreements, Information Officer obligations, the data-subject request workflow, and the exact wording with South African privacy counsel. Do not treat enquiry acknowledgement as consent to unrelated marketing.
 
@@ -48,7 +63,7 @@ Before launch, confirm the WhatsApp number is enabled on WhatsApp (a landline wi
 
 ## DNS, deployment, and external services
 
-Verify Cloudflare DNS, Vercel environment variables and domains, HubSpot form notifications, and Sanity dataset ownership in their respective dashboards. The live domain can remain on its coming-soon page while a Vercel preview is tested.
+Verify Cloudflare DNS, Vercel environment variables and domains, HubSpot notifications, and Sanity dataset ownership in their respective dashboards. The live domain can remain on its coming-soon page while a Vercel preview is tested.
 
 If HubSpot chat, analytics, or another third-party script is added, load it with `next/script` using `strategy="afterInteractive"` (chat widgets can use `lazyOnload`), and update `/privacy` plus any required consent controls before activation.
 
