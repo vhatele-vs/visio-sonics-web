@@ -36,33 +36,51 @@ export default function ExperienceSplit({
     const element = videoRef.current;
     if (!showVideo || !element) return;
 
-    // Ensure the muted flag is set as a property, not only an attribute, so
-    // browser autoplay policies permit playback.
+    // Set the live muted property for browsers that gate autoplay on it.
     element.muted = true;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    let playPending = false;
+
+    const startInView = () => {
+      if (!inView || document.hidden || hasStarted.current || playPending) return;
+
+      // Let the browser start playback when it can, and request it directly too.
+      element.autoplay = true;
+      playPending = true;
+      void element.play().catch(() => {
+        setIsPlaying(false);
+      }).finally(() => {
+        playPending = false;
+      });
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        if (reducedMotion.matches || hasStarted.current) return;
-
-        hasStarted.current = true;
-        element.play().catch(() => setIsPlaying(false));
+        inView = entry.isIntersecting;
+        if (!inView) element.autoplay = false;
+        startInView();
       },
       { threshold: 0 },
     );
 
     observer.observe(element);
-    return () => observer.disconnect();
+    element.addEventListener("canplay", startInView);
+    document.addEventListener("visibilitychange", startInView);
+    return () => {
+      observer.disconnect();
+      element.removeEventListener("canplay", startInView);
+      document.removeEventListener("visibilitychange", startInView);
+    };
   }, [showVideo]);
 
   function togglePlayback() {
     const element = videoRef.current;
     if (!element) return;
 
+    hasStarted.current = true;
+    element.autoplay = false;
     if (element.paused) {
-      hasStarted.current = true;
       if (element.ended) element.currentTime = 0;
       element.play().catch(() => setIsPlaying(false));
     } else {
@@ -202,6 +220,10 @@ export default function ExperienceSplit({
                   onPlay={() => {
                     setHasEnded(false);
                     setIsPlaying(true);
+                  }}
+                  onPlaying={(event) => {
+                    hasStarted.current = true;
+                    event.currentTarget.autoplay = false;
                   }}
                   onPause={() => setIsPlaying(false)}
                   onEnded={() => {
