@@ -18,13 +18,14 @@ export default function GlassHeader() {
   useEffect(() => {
     if (!menuOpen) return;
     const dialog = dialogRef.current;
+    const trigger = triggerRef.current;
     const previousOverflow = document.body.style.overflow;
     dialog?.showModal();
     document.body.style.overflow = "hidden";
     return () => {
       dialog?.close();
       document.body.style.overflow = previousOverflow;
-      triggerRef.current?.focus();
+      trigger?.focus();
     };
   }, [menuOpen]);
 

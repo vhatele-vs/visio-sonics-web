@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { featuredProjects } from "@/lib/content/projects";
-import { getPublishedCaseStudyCopy, sanityCaseStudySlug } from "@/lib/content/sanityCaseStudy";
+import { getPublishedCaseStudies } from "@/lib/content/sanityCaseStudy";
 
 import {
   Container,
@@ -13,17 +13,38 @@ import {
 import { Card } from "@/components/ui";
 
 export default async function FeaturedProjects() {
-  const copy = await getPublishedCaseStudyCopy();
-  const items = featuredProjects.items.map((project) => {
-    if (!copy || project.href !== `/projects/${sanityCaseStudySlug}`) return project;
+  const caseStudies = await getPublishedCaseStudies();
+  const bySlug = new Map(caseStudies.map((project) => [project.slug, project]));
 
+  // Keep the curated three-card composition, enriching each card with
+  // published CMS copy where a matching case study exists.
+  const curated = featuredProjects.items.map((project) => {
+    const match = bySlug.get(project.href.replace("/projects/", ""));
+    if (!match) return project;
     return {
       ...project,
-      title: copy.title ?? project.title,
-      category: copy.category ?? project.category,
-      description: copy.summary ?? project.description,
+      title: match.title,
+      category: match.category,
+      location: match.location,
+      image: match.heroImage,
+      description: match.summary,
     };
   });
+
+  const curatedSlugs = new Set(curated.map((project) => project.href.replace("/projects/", "")));
+  const additional = caseStudies
+    .filter((project) => !curatedSlugs.has(project.slug))
+    .map((project) => ({
+      id: project.slug,
+      title: project.title,
+      category: project.category,
+      location: project.location,
+      image: project.heroImage,
+      href: `/projects/${project.slug}`,
+      description: project.summary,
+    }));
+
+  const items = [...curated, ...additional];
 
   return (
     <Section spacing="editorial">
@@ -80,7 +101,7 @@ export default async function FeaturedProjects() {
                 </p>
 
                 <Link href={project.href} className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
-                  {project.id === "luxury-living" ? "View project" : "Discuss a similar project"}
+                  {project.href.startsWith("/projects/") ? "View project" : "Discuss a similar project"}
                   <span aria-hidden="true"> →</span>
                 </Link>
 

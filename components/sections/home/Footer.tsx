@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import Container from "@/components/layout/Container";
 import Section from "@/components/layout/Section";
+import { socialProfiles } from "@/lib/config/social";
 
 const navigation = [
   {
@@ -17,22 +18,8 @@ const navigation = [
     links: [
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
+      { label: "Privacy", href: "/privacy" },
     ],
-  },
-];
-
-const socialLinks = [
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/company/visio-sonics/",
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/visiosonics/",
-  },
-  {
-    label: "Facebook",
-    href: "https://www.facebook.com/visiosonics/",
   },
 ];
 
@@ -111,13 +98,13 @@ export default function Footer() {
             </p>
 
             <div className="flex gap-6">
-              {socialLinks.map((social) => (
+              {socialProfiles.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
+                  rel="me noopener noreferrer"
+                  aria-label={`Visio Sonics on ${social.label}`}
                   className="transition-colors duration-300 hover:text-[var(--vs-accent)]"
                 >
                   {social.label}

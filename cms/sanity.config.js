@@ -1,6 +1,7 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import caseStudy from "./caseStudy.mjs";
+import servicePage from "./servicePage.mjs";
 
 export default defineConfig({
   title: "Visio Sonics Studio",
@@ -8,13 +9,11 @@ export default defineConfig({
   dataset: "production",
   plugins: [
     structureTool({
-      structure: (S) => S.list().title("Case studies").items([
-        S.documentListItem()
-          .id("caseStudy-luxury-residence")
-          .schemaType("caseStudy")
-          .title("Luxury Residence"),
+      structure: (S) => S.list().title("Visio Sonics").items([
+        S.documentTypeListItem("caseStudy").title("Case studies"),
+        S.documentTypeListItem("servicePage").title("Service pages"),
       ]),
     }),
   ],
-  schema: { types: [caseStudy] },
+  schema: { types: [caseStudy, servicePage] },
 });

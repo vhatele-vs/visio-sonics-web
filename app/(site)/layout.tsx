@@ -6,8 +6,8 @@ import "../globals.css";
 import Footer from "@/components/sections/home/Footer";
 import GlassHeader from "@/components/experience/arrival/GlassHeader/GlassHeader";
 import StructuredData from "@/components/seo/StructuredData";
-
-const siteUrl = "https://visiosonics.co.za";
+import ChatEntry from "@/components/chat/ChatEntry";
+import { siteConfig, siteUrl } from "@/lib/config/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
-    default: "Visio Sonics | Luxury Technology Integration",
-    template: "%s | Visio Sonics",
+    default: `${siteConfig.name} | Luxury Technology Integration`,
+    template: `%s | ${siteConfig.name}`,
   },
 
   description:
@@ -139,6 +139,7 @@ export default function RootLayout({
         <main id="main-content" tabIndex={-1}>{children}</main>
 
         <Footer />
+        <ChatEntry />
       </body>
     </html>
   );

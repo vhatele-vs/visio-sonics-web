@@ -36,6 +36,9 @@ export const projectEnquirySchema = contactSchema.extend({
   message: z.string().trim().pipe(contactSchema.shape.message),
   location: z.string().trim().max(150).optional(),
   timeline: z.string().trim().max(100).optional(),
+  privacyConsent: z.literal("on", {
+    error: "Please confirm the privacy notice before sending your enquiry.",
+  }),
 });
 
 export type ProjectEnquiry = z.infer<typeof projectEnquirySchema>;

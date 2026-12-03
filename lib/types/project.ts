@@ -7,6 +7,13 @@ export interface FeaturedProject {
   href: string;
 }
 
+export interface ProjectRoom {
+  room: string;
+  narrative: string;
+  image?: string;
+  imageAlt?: string;
+}
+
 export interface ProjectCaseStudy {
   slug: string;
   title: string;
@@ -17,6 +24,7 @@ export interface ProjectCaseStudy {
 
   heroImage: string;
   gallery: string[];
+  rooms?: ProjectRoom[];
 
   summary: string;
 

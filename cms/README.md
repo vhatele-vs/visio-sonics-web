@@ -1,18 +1,28 @@
-# Sanity case study pilot
+# Sanity Studio (Visio Sonics)
 
-The Luxury Residence case study and its Engineering Projects card share the title, category, and summary from one published Sanity document. The case-study page also reads its overview from Sanity. The website controls the project URL, photography, and card placement. Vercel production and previews with unavailable Sanity content use the website's existing copy.
+The Studio manages published Case Studies and Service Pages. The Next.js site reads them through `@sanity/client` using `SANITY_PROJECT_ID` and `SANITY_DATASET` (defaults: `bhdds6xi` / `production`). Published content is revalidated every 300 seconds, and local project copy remains as an outage fallback.
 
-## Edit Luxury Residence
+## Run the Studio
 
-From the repository root, use Node.js 22.12 or later and run:
+From the repository root, use Node.js 22.12 or later:
 
 ```powershell
 npm.cmd --prefix cms ci
 npm.cmd --prefix cms run dev
 ```
 
-Open [Visio Sonics Studio](http://localhost:3333), sign in to Sanity, then open **Case studies → Luxury Residence**. Edit the copy and select **Publish**. The dataset is public, so publish only copy approved for public viewing.
+Open [Visio Sonics Studio](http://localhost:3333), sign in to Sanity, and edit **Case studies** or **Service pages**.
 
-In a preview build of this branch, open `/projects` and `/projects/luxury-residence` to see the result. The preview revalidates after 60 seconds. If the old copy appears on the first reload after that window, reload again once Vercel has refreshed it. The Studio writes to `bhdds6xi/production`, which is a Sanity dataset name. The live website on Vercel does not read this case study from Sanity.
+## Content notes
+
+- **Case studies** drive `/projects`, `/projects/[slug]`, and the homepage “Selected Work” section. Slugs must be lowercase letters, digits, and hyphens. The Luxury Residence document should use the slug `luxury-residence` so it continues to match the local fallback copy and existing URL.
+- **Service pages** drive `/services/[slug]` and the “In Detail” index on `/services`.
+- Every image requires alt text; photography should be client-approved and correctly licensed.
+- The dataset is public. Publish only copy and imagery approved for public viewing. Drafts, confidential material, or future write/preview tokens require a private dataset and server-only credentials.
+
+## Deploying content
+
+Publishing in the Studio does not redeploy the website. The site revalidates on its 300-second cache window. To publish the Studio itself, deploy it with `npm.cmd --prefix cms run deploy` after signing in; an embedded Studio route is not included in the website.
 
 - [Sanity Studio development](https://www.sanity.io/docs/studio/development)
+- [Sanity image URLs](https://www.sanity.io/docs/image-urls)

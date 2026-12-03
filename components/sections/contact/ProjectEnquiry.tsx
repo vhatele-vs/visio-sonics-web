@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { submitProjectEnquiry } from "@/app/actions/projectEnquiry";
 import { projectEnquiry } from "@/lib/content/contact";
 
@@ -188,6 +189,19 @@ export default function ProjectEnquiry() {
           </div>
 
           <div className="mt-12 border-t border-white/10 pt-10 pb-24">
+            <div className="mb-8 flex items-start gap-3">
+              <input
+                id="privacy-consent"
+                name="privacyConsent"
+                type="checkbox"
+                required
+                className="mt-1 size-4 shrink-0 accent-[var(--vs-accent)] focus-visible:outline-offset-4"
+              />
+              <label htmlFor="privacy-consent" className="max-w-2xl text-sm leading-relaxed text-muted">
+                I have read the <Link href="/privacy" className="text-white underline decoration-white/40 underline-offset-4 transition-colors hover:text-[var(--vs-accent)]">Privacy Notice</Link> and understand that Visio Sonics will use the information I provide to respond to this project enquiry.
+              </label>
+            </div>
+
             <Button
               type="submit"
               disabled={pending}

@@ -6,26 +6,15 @@ import LifestyleRoom from "@/components/experience/lifestyle/LifestyleRoom";
 import EngineeringRoom from "@/components/experience/engineering/EngineeringRoom";
 import WhyRoom from "@/components/experience/why/WhyRoom";
 import ConversationRoom from "@/components/experience/conversation/ConversationRoom";
+import SanityFeaturedProjects from "@/components/sections/home/SanityFeaturedProjects";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: { absolute: "Visio Sonics | Luxury Technology Integration" },
-
   description:
     "Visio Sonics engineers intelligent environments where architecture, technology, and human experience become one seamless system.",
-
-  alternates: {
-    canonical: "/",
-  },
-
-  openGraph: {
-    title: "Visio Sonics | Luxury Technology Integration",
-
-    description:
-      "Visio Sonics engineers intelligent environments where architecture, technology, and human experience become one seamless system.",
-
-    url: "/",
-  },
-};
+  path: "/",
+});
 
 export default function HomePage() {
   return (
@@ -33,6 +22,7 @@ export default function HomePage() {
       <ArrivalRoom />
       <PhilosophyRoom />
       <LifestyleRoom />
+      <SanityFeaturedProjects />
       <EngineeringRoom />
       <WhyRoom />
       <ConversationRoom />

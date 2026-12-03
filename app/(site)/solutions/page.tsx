@@ -4,26 +4,15 @@ import SolutionHero from "@/components/solutions/SolutionHero";
 import SolutionGrid from "@/components/solutions/SolutionGrid";
 import WhyApproach from "@/components/solutions/WhyApproach";
 import ConsultationCTA from "@/components/solutions/ConsultationCTA";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Intelligent Technology Solutions",
-
   description:
     "Explore intelligent technology solutions engineered by Visio Sonics for luxury residences, commercial environments, entertainment spaces, and extraordinary architecture.",
-
-  alternates: {
-    canonical: "/solutions",
-  },
-
-  openGraph: {
-    title: "Intelligent Technology Solutions | Visio Sonics",
-
-    description:
-      "Explore intelligent technology solutions engineered by Visio Sonics for luxury residences, commercial environments, entertainment spaces, and extraordinary architecture.",
-
-    url: "/solutions",
-  },
-};
+  path: "/solutions",
+  socialTitle: "Intelligent Technology Solutions | Visio Sonics",
+});
 
 export default function SolutionsPage() {
   return (

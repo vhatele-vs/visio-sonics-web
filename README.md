@@ -1,44 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Visio Sonics
 
-## Getting Started
+Next.js App Router site for Visio Sonics. The visual system is intentionally restrained: deep charcoal, warm neutrals, architectural photography, generous space, and concise narrative-led copy. New work should preserve that quiet, timeless character rather than introduce trend-driven motion, loud gradients, or technology-first language.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Useful checks: `npm run lint`, `npm run build`, and `npm.cmd --prefix cms run build` after Studio schema changes.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Enquiry form and HubSpot
 
-## HubSpot project enquiries
+The `/contact` project enquiry form uses a Next.js Server Action and the HubSpot Forms API. Set `HUBSPOT_PORTAL_ID` and `HUBSPOT_PROJECT_ENQUIRY_FORM_ID` from the published form's embed code. Project type, location, and timeline are included in the **Share Your Vision** field. The published form labels the `lastname` contact property **Project Type**, so the website leaves that property out to preserve existing surnames. Confirm that a test submission appears in HubSpot and that the form notification arrives in Zoho Mail.
 
-The **Submit Project Enquiry** button on `/contact` sends submissions to the published HubSpot form. It sends the full name to `firstname` (**Full Names** on the published form), the email to `email`, the optional phone to `phone`, and the project type, location, timeline, and enquiry to `message` (**Share Your Vision**). The published form labels the `lastname` contact property **Project Type**, so the website leaves that property out to preserve existing contact surnames.
+The form requires acknowledgement of the privacy notice before submission. The notice at `/privacy` is a starting disclosure, not a legal opinion or proof of POPIA compliance. Before launch, confirm actual hosting/subprocessor locations, lawful basis and purpose, retention/deletion process, cross-border safeguards, operator agreements, Information Officer obligations, the data-subject request workflow, and the exact wording with South African privacy counsel. Do not treat enquiry acknowledgement as consent to unrelated marketing.
 
-Copy `portalId` and `formId` from the published form's embed code. Set `HUBSPOT_PORTAL_ID` and `HUBSPOT_PROJECT_ENQUIRY_FORM_ID` in the Vercel Preview environment, then deploy and submit a test from `/contact#project-enquiry`. Confirm the test appears under **Marketing → Forms → [your form] → Submissions** before using the integration in production. Use `.env.local` for local testing.
+## Sanity CMS
 
-[Create and share a HubSpot form](https://knowledge.hubspot.com/forms/create-and-edit-forms) · [HubSpot Forms API](https://developers.hubspot.com/docs/api-reference/legacy/marketing/forms/v3-legacy/submit-data-unauthenticated)
+Sanity Studio lives in `cms/`. The web app reads published Case Study and Service Page content through `@sanity/client`, using `SANITY_PROJECT_ID` and `SANITY_DATASET` (defaults target the existing `bhdds6xi/production` dataset). Public published queries need no secret. Keep future read, write, or preview tokens server-only and use a private dataset for confidential content.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run the Studio:
 
-## Learn More
+```powershell
+npm.cmd --prefix cms ci
+npm.cmd --prefix cms run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+What is CMS-driven now:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Case studies: project listing, `/projects/[slug]` pages, and the homepage “Selected Work” section. Local project copy remains as an outage fallback.
+- Service pages: `/services/[slug]` pages and the “In Detail” index on `/services`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The schemas include room-by-room project storytelling, gallery imagery with required alt text, and editorial service-page sections. Existing Sanity records should be opened and saved so slugs and any newly desired fields are populated. Confirm the selected project and dataset belong to Visio Sonics before publishing. Keep photography licensing and client consent current, and write accurate image alt text.
 
-## Deploy on Vercel
+The website does not embed the Studio, so content editors use the separately run Studio (or a deployed Studio) rather than a route in the production site.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Social links, previews, and messaging
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Profile URLs live in `lib/config/social.ts`, used by the footer and the JSON-LD `sameAs` entries.
+- `lib/seo/metadata.ts` builds complete Open Graph and Twitter metadata for every page. Keep using it: Next.js replaces a page's `openGraph` object wholesale, so a page that defines its own block must include the image, site name, and locale.
+- After deploying, re-scrape shared links with Facebook Sharing Debugger and LinkedIn Post Inspector; both cache previews.
+- `components/chat/ChatEntry.tsx` adds a plain-link WhatsApp/Messenger entry (no chat SDK, no third-party script). Configure the number and Page username in `lib/config/chat.ts`.
+
+Before launch, confirm the WhatsApp number is enabled on WhatsApp (a landline will not work) and that `m.me/<username>` resolves to the correct Facebook Page — or replace it with the numeric Page ID. There is no messaging SDK, so no additional consent is required, but conversations move to those platforms under their own terms.
+
+## DNS, deployment, and external services
+
+Verify Cloudflare DNS, Vercel environment variables and domains, HubSpot form notifications, and Sanity dataset ownership in their respective dashboards. The live domain can remain on its coming-soon page while a Vercel preview is tested.
+
+If HubSpot chat, analytics, or another third-party script is added, load it with `next/script` using `strategy="afterInteractive"` (chat widgets can use `lazyOnload`), and update `/privacy` plus any required consent controls before activation.
+
+## Security
+
+Environment files are excluded by `.gitignore`. Keep secrets server-only and rotate anything that has been exposed. Audit the website and the separate Studio package after updating their dependencies.

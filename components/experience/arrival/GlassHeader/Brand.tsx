@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Brand() {
   return (
@@ -17,9 +18,12 @@ export default function Brand() {
         hover:opacity-85
       "
     >
-      <img
+      <Image
         src="/branding/visio-sonics-logo.svg"
         alt="Visio Sonics"
+        width={480}
+        height={112}
+        priority
         className="
           block
           h-auto

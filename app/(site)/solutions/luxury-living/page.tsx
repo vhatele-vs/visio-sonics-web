@@ -10,13 +10,18 @@ import CTASection from "@/components/ui/CTASection";
 
 import { luxuryLivingFeatures } from "@/lib/content/luxury-living";
 import { luxuryLivingProject } from "@/lib/content/projects";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Luxury Living",
-  alternates: { canonical: "/solutions/luxury-living" },
+  path: "/solutions/luxury-living",
   description:
     "Luxury smart home integration engineered around architecture, comfort and effortless living.",
-};
+  image: {
+    url: "/images/solutions/luxury-living-hero.webp",
+    alt: "Luxury living room with integrated lighting and audio",
+  },
+});
 
 export default function LuxuryLivingPage() {
   return (

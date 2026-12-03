@@ -8,6 +8,13 @@ type SubmissionResult = { success: true } | { success: false; error: string };
 export async function submitProjectEnquiry(formData: FormData): Promise<SubmissionResult> {
   if (formData.get("website")) return { success: true };
 
+  if (formData.get("privacyConsent") !== "on") {
+    return {
+      success: false,
+      error: "Please confirm that you have read the privacy notice before sending your enquiry.",
+    };
+  }
+
   const parsed = projectEnquirySchema.safeParse({
     name: formData.get("name"),
     email: formData.get("email"),
@@ -16,6 +23,7 @@ export async function submitProjectEnquiry(formData: FormData): Promise<Submissi
     location: formData.get("location") ?? undefined,
     timeline: formData.get("timeline") ?? undefined,
     message: formData.get("message"),
+    privacyConsent: formData.get("privacyConsent"),
   });
 
   if (!parsed.success) {

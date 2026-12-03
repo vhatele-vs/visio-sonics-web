@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://visiosonics.co.za";
+import { siteUrl } from "@/lib/config/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
