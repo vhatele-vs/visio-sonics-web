@@ -5,20 +5,15 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Pause, Play } from "lucide-react";
 
-interface ExperienceSplitProps {
+type ExperienceSplitProps = {
   eyebrow: string;
   title: string;
   description: string;
-  image: string;
-  imageAlt: string;
-  /**
-   * Optional short, silent loop (MP4/H.264). The still image is the poster and
-   * the fallback: if the file is missing or fails to load, the image is shown
-   * instead. A pause control is provided because the film loops automatically.
-   */
-  video?: string;
   reverse?: boolean;
-}
+} & (
+  | { video: string; image?: never; imageAlt?: never }
+  | { video?: never; image: string; imageAlt: string }
+);
 
 export default function ExperienceSplit({
   eyebrow,
@@ -44,8 +39,7 @@ export default function ExperienceSplit({
     // browser autoplay policies permit playback.
     element.muted = true;
 
-    // Start when the frame is in view, pause when it leaves. The threshold is
-    // low enough that the film begins as soon as it is meaningfully visible.
+    // Start playback as the video enters the viewport, and pause off-screen.
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -55,7 +49,7 @@ export default function ExperienceSplit({
           element.play().catch(() => setIsPlaying(false));
         }
       },
-      { threshold: 0.25 },
+      { threshold: 0 },
     );
 
     observer.observe(element);
@@ -193,15 +187,14 @@ export default function ExperienceSplit({
               "
             >
 
-              {showVideo ? (
+              {video && !videoFailed ? (
                 <video
                   ref={videoRef}
                   src={video}
-                  poster={image}
                   muted
                   loop
                   playsInline
-                  preload="none"
+                  preload="metadata"
                   disablePictureInPicture
                   aria-hidden="true"
                   tabIndex={-1}
@@ -216,7 +209,7 @@ export default function ExperienceSplit({
                     object-cover
                   "
                 />
-              ) : (
+              ) : image ? (
                 <Image
                   src={image}
                   alt={imageAlt}
@@ -233,6 +226,10 @@ export default function ExperienceSplit({
                     hover:scale-[1.03]
                   "
                 />
+              ) : (
+                <p role="status" className="absolute inset-0 grid place-items-center text-sm text-muted">
+                  The morning film is unavailable.
+                </p>
               )}
 
 

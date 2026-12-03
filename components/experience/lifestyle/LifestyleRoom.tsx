@@ -1,15 +1,7 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
-
 import ExperienceHero from "./ExperienceHero";
 import ExperienceSplit from "./ExperienceSplit";
 import ExperienceTransition from "./ExperienceTransition";
 import ExperienceClosing from "./ExperienceClosing";
-
-const morningFilm = "/media/lifestyle/morning-curtains.mp4";
-const hasMorningFilm = existsSync(
-  path.join(process.cwd(), "public", "media", "lifestyle", "morning-curtains.mp4"),
-);
 
 export default function LifestyleRoom() {
   return (
@@ -34,9 +26,7 @@ export default function LifestyleRoom() {
         eyebrow="Experience 01"
         title="The home wakes before you do."
         description="Natural light rises gently, climate adjusts to your preferences, and the day begins in quiet comfort without a single button being pressed."
-        image="/images/lifestyle/morning.webp"
-        imageAlt="Luxury bedroom at sunrise"
-        video={hasMorningFilm ? `${morningFilm}?v=2` : undefined}
+        video="/media/lifestyle/morning-curtains.mp4?v=2"
       />
 
       <ExperienceSplit
