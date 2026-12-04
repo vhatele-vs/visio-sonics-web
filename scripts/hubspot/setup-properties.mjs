@@ -136,6 +136,14 @@ const properties = {
       groupName: "dealinformation",
       description: "Project vision, copied from the contact when qualifying.",
     },
+    {
+      name: "investment_display",
+      label: "Investment Display (ZAR)",
+      type: "string",
+      fieldType: "text",
+      groupName: "dealinformation",
+      description: "Formatted ZAR amount for proposals, e.g. R 850 000 excluding VAT.",
+    },
   ],
 };
 

@@ -57,27 +57,38 @@ Created by the setup script, on both Contacts and Deals:
 | `project_location` | Single-line text | Project Location |
 | `project_timeline` | Single-line text | Project Timeline |
 | `project_vision` | Multi-line text | Share Your Vision |
+| `investment_display` | Single-line text (deal only) | Typed as `R 850 000 excluding VAT` |
 
-The website maps the visitor's name to `firstname`, email to `email`, phone to `phone`, and the rest to the four properties above.
+The website maps the visitor's name to `firstname`, email to `email`, phone to `phone`, and the rest to the four project properties above.
 
 ## 4. Deal pipeline
 
-Create one pipeline, **Visio Sonics**, with these stages:
+No new pipeline is required. The account already has a default Sales Pipeline:
 
-1. New Enquiry
-2. Discovery
-3. Proposal Draft
+1. New Enquiry (`appointmentscheduled`)
+2. Qualified
+3. Consultation Booked
 4. Proposal Sent
-5. Signed
-6. Invoice Sent
-7. Closed Won
-8. Closed Lost
+5. Decision Pending
+6. Closed Won
+7. Closed Lost
+
+The website creates every deal in **New Enquiry**. If your plan allows adding stages, add **Signed** between Decision Pending and Closed Won, and **Invoice Sent** before Closed Won. If it does not, use Decision Pending while awaiting signature and move to Closed Won only after payment; record the invoice date in a note.
 
 Deal naming convention: `Surname — Project Type` (for example, `Smith — Home Cinema`).
 
-When creating the deal from the contact, copy `project_type`, `project_location`, `project_timeline`, and `project_vision` onto the deal. DocuGen reads from the deal, and copying them keeps the proposal and the pipeline in one record. Until a workflow is added, this is a manual copy — four fields.
+Deal creation copies `project_type`, `project_location`, `project_timeline`, and `project_vision` automatically. If a deal is created manually, copy those fields from the contact.
 
-Useful deal properties: `amount` (ZAR), `closedate`, and a `proposal_number` text property you control.
+### Account currency and time zone
+
+Set these once in HubSpot → Settings → Account Management → **Account Defaults**:
+
+- **Company currency:** South African Rand (ZAR)
+- **Time zone:** (GMT+02:00) Johannesburg
+
+If the portal was created with USD and currency is locked, ask HubSpot support to change it. The proposal does **not** depend on that setting: it uses the text property `investment_display`, so the document always reads in rand even if the portal currency is wrong.
+
+Useful deal properties: `amount` (numeric, for reporting), `investment_display` (formatted ZAR text used in the proposal), `closedate`, and a `proposal_number` text property you control.
 
 ## 5. DocuGen setup
 
@@ -88,7 +99,7 @@ Useful deal properties: `amount` (ZAR), `closedate`, and a `proposal_number` tex
 
 ```
 {{ deal.dealname }}
-{{ deal.amount }}
+{{ deal.investment_display }}
 {{ deal.project_location }}
 {{ deal.project_timeline }}
 {{ deal.project_vision }}
@@ -98,6 +109,8 @@ Useful deal properties: `amount` (ZAR), `closedate`, and a `proposal_number` tex
 ```
 
 Use the picker rather than typing from memory — it inserts the exact path for your portal, including custom properties.
+
+`deal.amount` is numeric and follows the portal's company currency. Do **not** place it in a client proposal. Use `deal.investment_display`, a text property where you type the rand figure exactly as it should appear.
 
 5. Save the recipe with:
    - **Template:** the proposal `.docx`

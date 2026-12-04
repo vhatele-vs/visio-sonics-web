@@ -53,9 +53,14 @@ Until the site is deployed, we test the form locally with `npm run dev`.
 
 ## 5. Pipeline — you, about 3 minutes
 
-In HubSpot → Settings → Objects → Deals → Pipelines, create one pipeline called **Visio Sonics** with these stages:
+In HubSpot → Settings → Objects → Deals → Pipelines, the default Sales Pipeline already contains the stages we need: **New Enquiry → Qualified → Consultation Booked → Proposal Sent → Decision Pending → Closed Won/Lost**. No new pipeline is required. If your plan allows, add **Signed** and **Invoice Sent** before Closed Won.
 
-`New Enquiry → Discovery → Proposal Draft → Proposal Sent → Signed → Invoice Sent → Closed Won → Closed Lost`
+While you are in Settings → **Account Management → Account Defaults**, also set:
+
+- **Company currency:** South African Rand (ZAR)
+- **Time zone:** (GMT+02:00) Johannesburg
+
+If currency is locked, ask HubSpot support to change it. The proposal template uses a text field, so documents remain in rand even if the portal currency is wrong.
 
 ## 6. First test proposal — us, about 10 minutes
 
