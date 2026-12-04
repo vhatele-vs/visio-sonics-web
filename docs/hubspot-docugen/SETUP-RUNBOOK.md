@@ -2,22 +2,23 @@
 
 You only need to act at four points. Everything else I handle.
 
-## 1. HubSpot private app — you, about 5 minutes
+## 1. HubSpot service key — you, about 5 minutes
 
 🔐 **Requires your HubSpot login and 2FA.**
 
-1. HubSpot → gear icon → **Integrations → Private Apps → Create a private app**.
+Private/legacy apps are retired on this account. **Create a service key, not a project-based app** — a project is only for webhooks or UI extensions, which this integration does not use.
+
+1. HubSpot → gear icon → **Integrations → Service Keys → Create service key**. (If your account still shows **Private Apps**, use that page instead.)
 2. Name: `Visio Sonics Website`.
-3. Open the **Scopes** tab and add:
+3. Add scopes:
    - `crm.objects.contacts.read`
    - `crm.objects.contacts.write`
    - `crm.schemas.contacts.write`
    - `crm.objects.deals.read`
    - `crm.objects.deals.write`
    - `crm.schemas.deals.write`
-4. Create the app, then **Show token** and copy it.
-5. Open `D:\Development\visio-sonics\.env.local` and paste it after `HUBSPOT_ACCESS_TOKEN=`.
-6. Tell me “token is in” — **do not paste the token into chat or a screenshot.**
+4. Create the key, copy it, and open `D:\Development\visio-sonics\.env.local`; paste it after `HUBSPOT_ACCESS_TOKEN=`.
+5. Tell me “token is in” — **do not paste the key into chat or a screenshot.**
 
 ## 2. Property setup and test — me, about 1 minute
 
@@ -70,7 +71,7 @@ I will give you a test deal script:
 
 | Moment | Why |
 |---|---|
-| HubSpot login / 2FA | Create the private app, copy the token |
+| HubSpot login / 2FA | Create the service key, copy it |
 | Vercel login | Add the production token and redeploy |
 | DocuGen install | Marketplace installation is account-level |
 | UAC prompt | Only if a local command needs elevation; the HubSpot scripts do not |

@@ -19,9 +19,9 @@ Website form
 
 The website deliberately creates **contacts only**. A deal is created when the enquiry is qualified — that is a business decision, not a data-entry task, and it keeps junk out of the pipeline. With ~10 qualified leads a month, this is one click per lead.
 
-## 2. HubSpot private app
+## 2. HubSpot service key
 
-Create a private app in HubSpot → Settings → Integrations → Private Apps.
+Create a **service key** in HubSpot → Settings → Integrations → Service Keys. Private/legacy apps are retired on newer accounts. A project-based app is only needed for webhooks, UI extensions, or OAuth — this integration does not need one.
 
 Scopes:
 

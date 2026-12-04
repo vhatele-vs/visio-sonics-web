@@ -1,45 +1,87 @@
 import type { ProjectEnquiry } from "@/lib/validation/contactSchema";
 
-export async function submitHubSpotProjectEnquiry(enquiry: ProjectEnquiry) {
-  const portalId = process.env.HUBSPOT_PORTAL_ID?.trim();
-  const formId = process.env.HUBSPOT_PROJECT_ENQUIRY_FORM_ID?.trim();
+const HUBSPOT_CONTACTS_URL = "https://api.hubapi.com/crm/v3/objects/contacts";
 
-  if (!portalId || !/^\d+$/.test(portalId) ||
-      !formId || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(formId)) {
-    console.error("HubSpot project enquiry form configuration is missing or invalid.");
+function contactProperties(enquiry: ProjectEnquiry) {
+  return {
+    firstname: enquiry.name,
+    email: enquiry.email,
+    ...(enquiry.phone ? { phone: enquiry.phone } : {}),
+    project_type: enquiry.projectType || "",
+    project_location: enquiry.location || "",
+    project_timeline: enquiry.timeline || "",
+    project_vision: enquiry.message,
+  };
+}
+
+/**
+ * Reads only HubSpot's error metadata so setup problems (missing property,
+ * scope, or service key) are diagnosable without writing enquiry content to logs.
+ */
+async function describeFailure(response: Response): Promise<string> {
+  try {
+    const body = (await response.json()) as {
+      category?: string;
+      message?: string;
+      errors?: Array<{ category?: string; message?: string }>;
+    };
+    const details = [
+      body.category,
+      body.message,
+      ...(body.errors ?? []).flatMap((error) => [error.category, error.message]),
+    ]
+      .filter((value): value is string => Boolean(value))
+      .join(" | ");
+
+    return (details || `HTTP ${response.status}`).slice(0, 300);
+  } catch {
+    return `HTTP ${response.status}`;
+  }
+}
+
+export async function submitHubSpotProjectEnquiry(enquiry: ProjectEnquiry) {
+  const accessToken = process.env.HUBSPOT_ACCESS_TOKEN?.trim();
+  if (!accessToken) {
+    console.error("HubSpot project enquiry could not be submitted: HUBSPOT_ACCESS_TOKEN is not configured.");
     return false;
   }
 
-  const details = [
-    enquiry.projectType && `Project type: ${enquiry.projectType}`,
-    enquiry.location && `Project location: ${enquiry.location}`,
-    enquiry.timeline && `Project timeline: ${enquiry.timeline}`,
-  ].filter(Boolean);
-
-  const fields = [
-    { name: "firstname", value: enquiry.name },
-    { name: "email", value: enquiry.email },
-    { name: "phone", value: enquiry.phone },
-    { name: "message", value: [...details, enquiry.message].join("\n\n") },
-  ].filter(({ value }) => Boolean(value))
-    .map((field) => ({ objectTypeId: "0-1", ...field }));
+  const headers = {
+    Authorization: `Bearer ${accessToken}`,
+    "Content-Type": "application/json",
+  };
+  const properties = contactProperties(enquiry);
+  const signal = AbortSignal.timeout(8000);
 
   try {
-    const response = await fetch(
-      `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formId}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fields,
-          context: { pageName: "Tell Us About Your Project" },
-        }),
-        signal: AbortSignal.timeout(8000),
-      },
-    );
+    const createResponse = await fetch(HUBSPOT_CONTACTS_URL, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ properties }),
+      signal,
+    });
 
-    if (!response.ok) console.error(`HubSpot project enquiry submission failed (${response.status}).`);
-    return response.ok;
+    if (createResponse.ok) return true;
+
+    // A repeat enquiry should refresh the existing contact's project details
+    // instead of failing on HubSpot's duplicate-email conflict.
+    if (createResponse.status === 409) {
+      const contactUrl = `${HUBSPOT_CONTACTS_URL}/${encodeURIComponent(enquiry.email)}?idProperty=email`;
+      const updateResponse = await fetch(contactUrl, {
+        method: "PATCH",
+        headers,
+        body: JSON.stringify({ properties }),
+        signal,
+      });
+
+      if (updateResponse.ok) return true;
+
+      console.error(`HubSpot project enquiry update failed: ${await describeFailure(updateResponse)}`);
+      return false;
+    }
+
+    console.error(`HubSpot project enquiry creation failed: ${await describeFailure(createResponse)}`);
+    return false;
   } catch {
     console.error("HubSpot project enquiry request failed.");
     return false;

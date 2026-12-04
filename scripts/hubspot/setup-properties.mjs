@@ -1,5 +1,5 @@
 // Creates the Visio Sonics contact and deal properties in HubSpot.
-// Run once after creating the private app:
+// Run once after creating the service key:
 //   node scripts/hubspot/setup-properties.mjs
 //
 // Requires HUBSPOT_ACCESS_TOKEN (or .env.local) with:
@@ -181,7 +181,7 @@ for (const [objectType, definitions] of Object.entries(properties)) {
 
 if (!ok) {
   console.error(
-    "\nSome properties could not be created. Check that the private app has the schema write scopes and that the property names are free.",
+    "\nSome properties could not be created. Check that the service key has the schema write scopes and that the property names are free.",
   );
   process.exit(1);
 }

@@ -13,7 +13,7 @@ Useful checks: `npm run lint`, `npm run build`, and `npm.cmd --prefix cms run bu
 
 ## Enquiry form and HubSpot
 
-The `/contact` project enquiry form uses a Next.js Server Action and the HubSpot CRM Contacts API. The private token is read only on the server as `HUBSPOT_ACCESS_TOKEN`. Use a HubSpot private app with the least privileges required, including `crm.objects.contacts.write`; never expose the token through a `NEXT_PUBLIC_` variable or client code.
+The `/contact` project enquiry form uses a Next.js Server Action and the HubSpot CRM Contacts API. The private token is read only on the server as `HUBSPOT_ACCESS_TOKEN`. Use a HubSpot **service key** (called a private app on older accounts) with the least privileges required, including `crm.objects.contacts.write`; never expose the token through a `NEXT_PUBLIC_` variable or client code.
 
 Create these HubSpot contact properties (the setup script does this for you):
 
