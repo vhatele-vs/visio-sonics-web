@@ -95,6 +95,7 @@ Useful deal properties: `amount` (numeric, for reporting), `investment_display` 
 1. Install **DocuGen** from the HubSpot Marketplace. The Launch plan is **$0 with 400 credits/month** and works with any HubSpot plan, including Free.
 2. Open a Deal → add the **DocuGen card** to the deal view.
 3. Create the proposal template as a **Word `.docx`** (maximum 5 MB). DocuGen uses your own Word file, not a proprietary editor.
+4. Keep the template **ASCII-only**: plain hyphens (`-`), straight quotes, no en dashes or smart quotes. DocuGen can render typographic characters as mojibake such as `Weeks 1â€“2`. If you edit the file in Word, turn off AutoCorrect's smart quotes and dash replacement first.
 4. Insert properties with DocuGen's property picker. Placeholders use object paths, for example:
 
 ```
