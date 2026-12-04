@@ -96,7 +96,7 @@ Useful deal properties: `amount` (numeric, for reporting), `investment_display` 
 2. Open a Deal → add the **DocuGen card** to the deal view.
 3. Create the proposal template as a **Word `.docx`** (maximum 5 MB). DocuGen uses your own Word file, not a proprietary editor.
 4. Keep the template **ASCII-only**: plain hyphens (`-`), straight quotes, no en dashes or smart quotes. DocuGen can render typographic characters as mojibake such as `Weeks 1â€“2`. If you edit the file in Word, turn off AutoCorrect's smart quotes and dash replacement first.
-4. Insert properties with DocuGen's property picker. Placeholders use object paths, for example:
+5. Insert properties with DocuGen's property picker. Placeholders use object paths, for example:
 
 ```
 {{ deal.dealname }}
@@ -113,12 +113,27 @@ Use the picker rather than typing from memory — it inserts the exact path for 
 
 `deal.amount` is numeric and follows the portal's company currency. Do **not** place it in a client proposal. Use `deal.investment_display`, a text property where you type the rand figure exactly as it should appear.
 
-5. Save the recipe with:
-   - **Template:** the proposal `.docx`
-   - **Output:** PDF only. Generating PDF + Word counts as two documents (two credits).
-   - **Signature:** add the client and a Visio Sonics signatory, place signature/date fields, set signing order.
-   - **Delivery:** attach to the deal and email the record owner.
-6. Click **Preview** — previews are free — and check every placeholder with a real deal before generating.
+6. Add signers and signing fields:
+   - In the Live editor, expand the **Signature** accordion → **Add signer**.
+   - **Signer 1:** `Contact` — the client contact associated with the deal.
+   - **Signer 2:** `Specific email address` — `hello@visiosonics.co.za`, or the person who countersigns. A specific address avoids failures when a deal owner is unset.
+   - **Signing order:** Sequential — client first, Visio Sonics countersigns second.
+   - Place **Signature**, **Name**, and **Date** (type: *Date signer signs*) under each heading in the Acceptance section. Optionally add **Initials** on every page.
+   - Mark Signature and Name as **required**.
+   - The template now leaves blank space under each acceptance heading; do not type manual underscore lines.
+
+7. Signature settings:
+   - Signing order: **Sequential**, with the client first.
+   - Check **Only send when every signer's email is found**.
+   - Reminders: every **3 days**; expire unsigned documents after **30 days** (the proposal validity).
+   - Sender notifications: sent, opened, signed, declined.
+   - Email subject and body: keep them short and in the brand voice. CC `hello@visiosonics.co.za`.
+   - Send the **certificate of completion** to all signers.
+   - A single decline ends the request for every signer.
+
+8. Click **Save and close**, then **Preview**. Use **View as** to check the document as each signer sees it.
+
+9. Generate and send: one PDF (1 credit) plus one signature envelope (4 credits) = **5 credits**. Previews remain free.
 
 ## 6. Proposal structure
 

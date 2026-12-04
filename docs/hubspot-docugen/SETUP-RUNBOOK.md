@@ -62,16 +62,24 @@ While you are in Settings → **Account Management → Account Defaults**, also 
 
 If currency is locked, ask HubSpot support to change it. The proposal template uses a text field, so documents remain in rand even if the portal currency is wrong.
 
-## 6. First test proposal — us, about 10 minutes
+## 6. Signature test — us, about 15 minutes
 
-I will give you a test deal script:
+1. Open the preview deal and the DocuGen recipe.
+2. Re-upload the revised template (the Acceptance section now leaves blank space for signing fields).
+3. In the Live editor, expand **Signature → Add signer**:
+   - For the test, add **two specific email addresses**: your own email and `hello@visiosonics.co.za`.
+   - In production, Signer 1 should be **Contact** (the client), and Signer 2 a specific address or the deal owner.
+4. Set the signing order to **Sequential**: client first, Visio Sonics second.
+5. Under each acceptance heading, add **Signature**, **Name**, and **Date** (*Date signer signs*). Mark Signature and Name as required.
+6. Signature settings:
+   - Reminders every 3 days; expiry after 30 days.
+   - Notify on sent, opened, signed, declined.
+   - CC `hello@visiosonics.co.za`; send the certificate of completion to all signers.
+7. **Preview → View as** each signer.
+8. Generate and send. This costs 5 credits: 1 PDF + 4 for the envelope.
+9. Sign as the client, then countersign as Visio Sonics. Confirm the signed PDF and the completion certificate arrive.
 
-1. Submit a test enquiry — the contact and a deal in New Enquiry are created automatically.
-2. Open the deal; confirm the four project fields were copied.
-3. Open the DocuGen card → Preview → check every placeholder.
-4. Generate the PDF once (1 credit).
-5. Send the signature envelope to your own email (4 credits).
-6. Sign and confirm the signed PDF and audit trail.
+There is no need to create a real client or spend a real signature; use your own addresses.
 
 ## What needs your approval or password
 
