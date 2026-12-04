@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "hubspot:setup": "node scripts/hubspot/setup-properties.mjs",
-    "hubspot:test": "node scripts/hubspot/test-enquiry.mjs"
+    "hubspot:test": "node scripts/hubspot/test-enquiry.mjs",
+    "hubspot:test-deal": "node scripts/hubspot/test-deal.mjs"
   },
   "dependencies": {
     "@portabletext/react": "7.0.1",

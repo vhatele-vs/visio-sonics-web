@@ -53,8 +53,8 @@ async function api(endpoint, options = {}) {
   return { status: response.status, body };
 }
 
-function option(value) {
-  return { label: value, value, displayOrder: 0, hidden: false };
+function option(value, index) {
+  return { label: value, value, displayOrder: index, hidden: false };
 }
 
 const projectTypeOptions = [

@@ -6,9 +6,10 @@ This is the operational layer behind the website enquiry form. It uses only free
 
 ```
 Website form
-  → Server Action (HubSpot Contacts API)
+  → Server Action (HubSpot Contacts API + Deals API)
   → Contact created with project_* properties
-  → Team qualifies and creates a Deal
+  → Deal created in "New Enquiry", associated with the contact
+  → Team qualifies and moves the deal through the pipeline
   → Discovery call + static PDF pitch (0 DocuGen credits)
   → Client approves direction
   → DocuGen recipe on the Deal: proposal PDF + e-signature (5 credits)
@@ -17,7 +18,7 @@ Website form
   → Payment → Deal stage "Closed Won"
 ```
 
-The website deliberately creates **contacts only**. A deal is created when the enquiry is qualified — that is a business decision, not a data-entry task, and it keeps junk out of the pipeline. With ~10 qualified leads a month, this is one click per lead.
+The website creates both the contact and a deal in the **New Enquiry** stage. If deal creation fails, the contact is still saved — the enquiry is never lost — and the failure is logged for follow-up. Qualification and every later stage remain a business decision.
 
 ## 2. HubSpot service key
 
@@ -31,7 +32,7 @@ Scopes:
 | `crm.objects.contacts.write` | Create/update enquiries |
 | `crm.schemas.contacts.write` | Create the custom properties |
 | `crm.objects.deals.read` | Read deals and pipelines |
-| `crm.objects.deals.write` | Create deals (manual or future automation) |
+| `crm.objects.deals.write` | Create deals automatically |
 | `crm.schemas.deals.write` | Create the deal properties |
 
 Copy the token into `.env.local` (local) and into Vercel → Settings → Environment Variables (production). Never prefix it with `NEXT_PUBLIC_`.
@@ -41,6 +42,7 @@ Then run, from the project root:
 ```powershell
 node scripts/hubspot/setup-properties.mjs
 node scripts/hubspot/test-enquiry.mjs
+node scripts/hubspot/test-deal.mjs
 ```
 
 The first creates the four properties on Contacts and Deals. The second creates a test contact, checks every field, and deletes it again. Both read `HUBSPOT_ACCESS_TOKEN` from the environment or `.env.local`.
@@ -147,17 +149,18 @@ A proposal with one PDF and one signature send costs **5 credits**. At 400/month
 
 - [ ] `node scripts/hubspot/setup-properties.mjs` reports all properties present.
 - [ ] `node scripts/hubspot/test-enquiry.mjs` passes.
-- [ ] Submit the website form; the contact appears with all four project fields.
-- [ ] Create a deal, copy the four fields, confirm the DocuGen card is visible.
+- [ ] `node scripts/hubspot/test-deal.mjs` passes.
+- [ ] Submit the website form; the contact **and** a deal in New Enquiry appear with all four project fields.
+- [ ] Confirm the deal is associated with the contact, and the DocuGen card is visible.
 - [ ] Preview the proposal with that deal; no empty or `undefined` placeholders.
 - [ ] Generate the PDF once; confirm ZAR formatting and VAT wording.
 - [ ] Send the envelope to your own address; sign; confirm the audit trail and signed PDF.
 - [ ] Create a Zoho invoice; send via Resend; log it on the deal.
-- [ ] Submit a second enquiry with the same email; confirm the contact updates and a new deal can be created.
+- [ ] Submit a second enquiry with the same email; confirm the contact updates and a new deal is created.
 
 ## 10. Limits and responsibilities
 
-- The website does **not** create deals yet. That is intentional until the token, properties, and pipeline are proven. Automatic deal creation is the next automation once the manual flow works.
+- The website creates a deal in the **default pipeline, New Enquiry stage**. Override with `HUBSPOT_DEAL_PIPELINE_ID` and `HUBSPOT_DEAL_STAGE_ID`, or disable with `HUBSPOT_CREATE_DEALS=false`. If deal creation fails, the contact is still saved and the error is logged — create the deal manually from the contact.
 - DocuGen is configured in the HubSpot UI, not through code. There is no DocuGen API call in this repository.
 - Free HubSpot workflow features are limited; stage changes may be manual. Do not promise automation that the plan does not include.
 - POPIA: client data now lives in HubSpot, DocuGen, Zoho, and Resend. Confirm each processor’s terms, retention, and cross-border safeguards; the privacy notice must reflect them.

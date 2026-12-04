@@ -27,9 +27,10 @@ Once the token is in place I run:
 ```powershell
 node scripts/hubspot/setup-properties.mjs
 node scripts/hubspot/test-enquiry.mjs
+node scripts/hubspot/test-deal.mjs
 ```
 
-I’ll report whether the four properties exist and whether a test contact reads back correctly. If HubSpot rejects a scope or a property name, I’ll tell you exactly which one and what to change.
+I’ll report whether the four properties exist, whether a test contact reads back correctly, and whether a test deal is created and associated. If HubSpot rejects a scope or a property name, I’ll tell you exactly which one and what to change.
 
 ## 3. Production token — you, about 3 minutes
 
@@ -60,8 +61,8 @@ In HubSpot → Settings → Objects → Deals → Pipelines, create one pipeline
 
 I will give you a test deal script:
 
-1. Create a deal from the test contact.
-2. Copy the four project fields.
+1. Submit a test enquiry — the contact and a deal in New Enquiry are created automatically.
+2. Open the deal; confirm the four project fields were copied.
 3. Open the DocuGen card → Preview → check every placeholder.
 4. Generate the PDF once (1 credit).
 5. Send the signature envelope to your own email (4 credits).

@@ -1,6 +1,7 @@
 import type { ProjectEnquiry } from "@/lib/validation/contactSchema";
 
 const HUBSPOT_CONTACTS_URL = "https://api.hubapi.com/crm/v3/objects/contacts";
+const HUBSPOT_DEALS_URL = "https://api.hubapi.com/crm/v3/objects/deals";
 
 function contactProperties(enquiry: ProjectEnquiry) {
   return {
@@ -39,6 +40,68 @@ async function describeFailure(response: Response): Promise<string> {
   }
 }
 
+async function responseId(response: Response): Promise<string | undefined> {
+  try {
+    const body = (await response.json()) as { id?: string };
+    return typeof body.id === "string" ? body.id : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Creates a deal in the default pipeline and associates it with the contact.
+ * A failure here is logged but does not fail the enquiry: the contact is the
+ * part that must never be lost.
+ */
+async function createDeal(
+  enquiry: ProjectEnquiry,
+  contactId: string,
+  headers: Record<string, string>,
+  signal: AbortSignal,
+) {
+  if (process.env.HUBSPOT_CREATE_DEALS === "false") return true;
+
+  const properties: Record<string, string> = {
+    dealname: `${enquiry.name} — ${enquiry.projectType || "Project Enquiry"}`.slice(0, 255),
+    description: enquiry.message,
+    pipeline: process.env.HUBSPOT_DEAL_PIPELINE_ID?.trim() || "default",
+    dealstage: process.env.HUBSPOT_DEAL_STAGE_ID?.trim() || "appointmentscheduled",
+    project_vision: enquiry.message,
+  };
+
+  if (enquiry.projectType) properties.project_type = enquiry.projectType;
+  if (enquiry.location) properties.project_location = enquiry.location;
+  if (enquiry.timeline) properties.project_timeline = enquiry.timeline;
+
+  try {
+    const response = await fetch(HUBSPOT_DEALS_URL, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        properties,
+        associations: [
+          {
+            to: { id: contactId },
+            types: [{ associationCategory: "HUBSPOT_DEFINED", associationTypeId: 3 }],
+          },
+        ],
+      }),
+      signal,
+    });
+
+    if (!response.ok) {
+      console.error(`HubSpot deal creation failed: ${await describeFailure(response)}`);
+      return false;
+    }
+
+    return true;
+  } catch {
+    console.error("HubSpot deal creation request failed.");
+    return false;
+  }
+}
+
 export async function submitHubSpotProjectEnquiry(enquiry: ProjectEnquiry) {
   const accessToken = process.env.HUBSPOT_ACCESS_TOKEN?.trim();
   if (!accessToken) {
@@ -61,7 +124,11 @@ export async function submitHubSpotProjectEnquiry(enquiry: ProjectEnquiry) {
       signal,
     });
 
-    if (createResponse.ok) return true;
+    if (createResponse.ok) {
+      const contactId = await responseId(createResponse);
+      if (contactId) await createDeal(enquiry, contactId, headers, signal);
+      return true;
+    }
 
     // A repeat enquiry should refresh the existing contact's project details
     // instead of failing on HubSpot's duplicate-email conflict.
@@ -74,7 +141,11 @@ export async function submitHubSpotProjectEnquiry(enquiry: ProjectEnquiry) {
         signal,
       });
 
-      if (updateResponse.ok) return true;
+      if (updateResponse.ok) {
+        const contactId = await responseId(updateResponse);
+        if (contactId) await createDeal(enquiry, contactId, headers, signal);
+        return true;
+      }
 
       console.error(`HubSpot project enquiry update failed: ${await describeFailure(updateResponse)}`);
       return false;
