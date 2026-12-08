@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!page) {
     return {
-      title: "Service Not Found | Visio Sonics",
+      title: { absolute: "Service Not Found | Visio Sonics" },
       robots: { index: false, follow: false },
     };
   }

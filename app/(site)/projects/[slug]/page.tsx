@@ -35,7 +35,8 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Project Not Found | Visio Sonics",
+      title: { absolute: "Project Not Found | Visio Sonics" },
+      robots: { index: false, follow: false },
     };
   }
 

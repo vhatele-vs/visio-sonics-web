@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Fraunces } from "next/font/google";
 
-import "../globals.css";
+import "./globals.css";
 
 import Footer from "@/components/sections/home/Footer";
 import GlassHeader from "@/components/experience/arrival/GlassHeader/GlassHeader";

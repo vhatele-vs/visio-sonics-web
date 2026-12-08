@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { after } from "next/server";
+import { shouldSkipCrmWrites } from "@/lib/config/environment";
 import { sendEnquiryFallback } from "@/lib/email/enquiryFallback";
 import { sendProjectEnquiryAlert } from "@/lib/email/projectEnquiryAlert";
 import { submitHubSpotProjectEnquiry } from "@/lib/hubspot/projectEnquiry";
@@ -84,6 +85,14 @@ export async function submitProjectEnquiry(formData: FormData): Promise<Submissi
   }
 
   const enquiry = parsed.data;
+
+  if (shouldSkipCrmWrites()) {
+    console.warn(
+      "Preview deployment: enquiry validated but not sent to HubSpot or Resend. Set HUBSPOT_ENABLE_IN_PREVIEW=true to enable.",
+    );
+    return { success: true };
+  }
+
   const fingerprint = `${enquiry.email.toLowerCase()}|${enquiry.message}`;
 
   // A double-click or retry of the same enquiry must not create a second deal.
