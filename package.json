@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/",
     "hubspot:setup": "node scripts/hubspot/setup-properties.mjs",
     "hubspot:test": "node scripts/hubspot/test-enquiry.mjs",
     "hubspot:test-deal": "node scripts/hubspot/test-deal.mjs"
