@@ -31,6 +31,8 @@ node scripts/hubspot/test-deal.mjs
 
 The setup script creates the properties on contacts and deals; the test scripts create a temporary contact and a deal, verify every field and the association, then remove them. The website creates a contact and a deal in **New Enquiry** automatically. A deal failure is logged but never loses the contact. The proposal workflow — DocuGen, e-signature, Zoho Invoice, Resend — is documented in `docs/hubspot-docugen-workflow.md`.
 
+Optional internal enquiry alert: set `RESEND_API_KEY` and `RESEND_ENQUIRY_FROM` (an address on a verified Resend domain). After HubSpot saves the lead, the form sends a short alert with record links to `hello@visiosonics.co.za`. It runs after the response and never blocks or fails the form. `GET /api/health` is available for Better Stack or any uptime monitor.
+
 The form requires acknowledgement of the privacy notice before submission. The notice at `/privacy` is a starting disclosure, not a legal opinion or proof of POPIA compliance. Before launch, confirm actual hosting/subprocessor locations, lawful basis and purpose, retention/deletion process, cross-border safeguards, operator agreements, Information Officer obligations, the data-subject request workflow, and the exact wording with South African privacy counsel. Do not treat enquiry acknowledgement as consent to unrelated marketing.
 
 ## Sanity CMS

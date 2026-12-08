@@ -1,6 +1,8 @@
 "use server";
 
+import { after } from "next/server";
 import { submitHubSpotProjectEnquiry } from "@/lib/hubspot/projectEnquiry";
+import { sendProjectEnquiryAlert } from "@/lib/email/projectEnquiryAlert";
 import { projectEnquirySchema } from "@/lib/validation/contactSchema";
 
 type SubmissionResult = { success: true } | { success: false; error: string };
@@ -30,7 +32,11 @@ export async function submitProjectEnquiry(formData: FormData): Promise<Submissi
     return { success: false, error: "Please check your details and try again." };
   }
 
-  if (await submitHubSpotProjectEnquiry(parsed.data)) return { success: true };
+  const records = await submitHubSpotProjectEnquiry(parsed.data);
+  if (records) {
+    after(() => sendProjectEnquiryAlert(records));
+    return { success: true };
+  }
 
   return {
     success: false,

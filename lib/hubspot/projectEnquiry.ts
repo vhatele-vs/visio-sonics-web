@@ -60,7 +60,7 @@ async function createDeal(
   headers: Record<string, string>,
   signal: AbortSignal,
 ) {
-  if (process.env.HUBSPOT_CREATE_DEALS === "false") return true;
+  if (process.env.HUBSPOT_CREATE_DEALS === "false") return;
 
   const properties: Record<string, string> = {
     dealname: `${enquiry.name} — ${enquiry.projectType || "Project Enquiry"}`.slice(0, 255),
@@ -92,13 +92,12 @@ async function createDeal(
 
     if (!response.ok) {
       console.error(`HubSpot deal creation failed: ${await describeFailure(response)}`);
-      return false;
+      return;
     }
 
-    return true;
+    return await responseId(response);
   } catch {
     console.error("HubSpot deal creation request failed.");
-    return false;
   }
 }
 
@@ -126,8 +125,8 @@ export async function submitHubSpotProjectEnquiry(enquiry: ProjectEnquiry) {
 
     if (createResponse.ok) {
       const contactId = await responseId(createResponse);
-      if (contactId) await createDeal(enquiry, contactId, headers, signal);
-      return true;
+      const dealId = contactId ? await createDeal(enquiry, contactId, headers, signal) : undefined;
+      return { contactId, dealId };
     }
 
     // A repeat enquiry should refresh the existing contact's project details
@@ -143,8 +142,8 @@ export async function submitHubSpotProjectEnquiry(enquiry: ProjectEnquiry) {
 
       if (updateResponse.ok) {
         const contactId = await responseId(updateResponse);
-        if (contactId) await createDeal(enquiry, contactId, headers, signal);
-        return true;
+        const dealId = contactId ? await createDeal(enquiry, contactId, headers, signal) : undefined;
+        return { contactId, dealId };
       }
 
       console.error(`HubSpot project enquiry update failed: ${await describeFailure(updateResponse)}`);
