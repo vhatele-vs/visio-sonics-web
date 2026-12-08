@@ -29,14 +29,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const project of caseStudies) {
     const url = `${siteUrl}/projects/${project.slug}`;
     if (!routes.has(url)) {
-      routes.set(url, { url, changeFrequency: "yearly", priority: 0.7 });
+      routes.set(url, {
+        url,
+        lastModified: project.updatedAt,
+        changeFrequency: "yearly",
+        priority: 0.7,
+      });
     }
   }
 
   for (const page of servicePages) {
     const url = `${siteUrl}/services/${page.slug}`;
     if (!routes.has(url)) {
-      routes.set(url, { url, changeFrequency: "monthly", priority: 0.8 });
+      routes.set(url, {
+        url,
+        lastModified: page.updatedAt,
+        changeFrequency: "monthly",
+        priority: 0.8,
+      });
     }
   }
 

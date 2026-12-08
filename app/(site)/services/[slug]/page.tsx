@@ -54,6 +54,7 @@ export default async function ServicePage({ params }: Props) {
         title={page.title}
         description={page.summary}
         image={page.heroImage}
+        imageAlt={page.heroImageAlt}
       />
 
       {page.intro?.length ? (
@@ -79,7 +80,7 @@ export default async function ServicePage({ params }: Props) {
               </div>
 
               {section.image ? (
-                <div className={`relative aspect-[4/3] overflow-hidden rounded-sm border border-white/10 ${index % 2 ? "md:order-1" : ""}`}>
+                <div className={`relative aspect-4/3 overflow-hidden rounded-sm border border-white/10 ${index % 2 ? "md:order-1" : ""}`}>
                   <Image
                     src={section.image}
                     alt={section.imageAlt || section.heading}

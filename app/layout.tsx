@@ -132,7 +132,7 @@ export default function RootLayout({
     <html lang="en-ZA">
       <body className={`${inter.variable} ${fraunces.variable} font-sans`}>
         <StructuredData />
-        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-6 focus:py-3 focus:text-black">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-100 focus:rounded-full focus:bg-accent focus:px-6 focus:py-3 focus:text-black">
           Skip to content
         </a>
         <GlassHeader />

@@ -23,8 +23,16 @@ export interface ProjectCaseStudy {
   client?: string;
 
   heroImage: string;
+  heroImageAlt?: string;
   gallery: string[];
+  /** Alt text aligned by index with `gallery`; missing entries fall back to a generic label. */
+  galleryAlts?: Array<string | undefined>;
   rooms?: ProjectRoom[];
+
+  seoTitle?: string;
+  seoDescription?: string;
+  /** ISO timestamp of the last CMS edit, used for the sitemap. */
+  updatedAt?: string;
 
   summary: string;
 

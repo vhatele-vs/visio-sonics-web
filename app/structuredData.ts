@@ -8,7 +8,7 @@ export const organizationSchema = {
   "@id": `${siteUrl}/#organization`,
   name: siteConfig.name,
   url: siteUrl,
-  logo: `${siteUrl}/images/brand/visio-sonics-logo.svg`,
+  logo: `${siteUrl}/branding/visio-sonics-logo.svg`,
   description:
     "Engineering intelligent environments where technology becomes invisible and architecture remains the focus.",
   email: siteConfig.email,

@@ -13,7 +13,7 @@ const servicePage = {
       { name: "heading", type: "string", validation: (rule) => rule.required() },
       { name: "body", type: "array", of: [{ type: "block" }], validation: (rule) => rule.required() },
       { name: "image", type: "image", options: { hotspot: true } },
-      { name: "imageAlt", type: "string" },
+      { name: "imageAlt", type: "string", title: "Image alternative text", description: "Describe the photograph for screen readers. Required when an image is set.", validation: (rule) => rule.custom((value, context) => (context.parent?.image && !value ? "Add alternative text for this image" : true)) },
     ] }] },
     { name: "seoTitle", type: "string", validation: (rule) => rule.max(60) },
     { name: "seoDescription", type: "text", rows: 2, validation: (rule) => rule.max(160) },

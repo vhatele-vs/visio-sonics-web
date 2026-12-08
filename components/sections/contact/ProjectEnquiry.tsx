@@ -16,7 +16,7 @@ import {
 import { Button } from "@/components/ui";
 
 const inputStyles =
-  "w-full rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 text-white placeholder:text-white/30 outline-none transition-all duration-300 focus:border-[var(--vs-accent)] focus:bg-white/[0.04] focus:ring-1 focus:ring-[var(--vs-accent)]/20";
+  "w-full rounded-xl border border-white/10 bg-white/2 px-5 py-4 text-white placeholder:text-white/55 outline-none transition-all duration-300 focus:border-(--vs-accent) focus:bg-white/4 focus:ring-1 focus:ring-(--vs-accent)/20";
 
 const labelStyles =
   "mb-2 block text-sm tracking-wide text-muted";
@@ -174,7 +174,7 @@ export default function ProjectEnquiry() {
               minLength={10}
               maxLength={2000}
               placeholder="Tell us about your project, goals, timeline, and any requirements you would like us to understand."
-              className={`${inputStyles} min-h-[220px] resize-y`}
+              className={`${inputStyles} min-h-55 resize-y`}
             />
           </div>
 
@@ -185,10 +185,10 @@ export default function ProjectEnquiry() {
                 name="privacyConsent"
                 type="checkbox"
                 required
-                className="mt-1 size-4 shrink-0 accent-[var(--vs-accent)] focus-visible:outline-offset-4"
+                className="mt-1 size-4 shrink-0 accent-(--vs-accent) focus-visible:outline-offset-4"
               />
               <label htmlFor="privacy-consent" className="max-w-2xl text-sm leading-relaxed text-muted">
-                I have read the <Link href="/privacy" className="text-white underline decoration-white/40 underline-offset-4 transition-colors hover:text-[var(--vs-accent)]">Privacy Notice</Link> and understand that Visio Sonics will use the information I provide to respond to this project enquiry.
+                I have read the <Link href="/privacy" className="text-white underline decoration-white/40 underline-offset-4 transition-colors hover:text-(--vs-accent)">Privacy Notice</Link> and understand that Visio Sonics will use the information I provide to respond to this project enquiry.
               </label>
             </div>
 
@@ -199,7 +199,7 @@ export default function ProjectEnquiry() {
               disabled={pending}
               variant="primary"
               size="lg"
-              className="min-w-[260px]"
+              className="min-w-65"
             >
               {pending ? "Submitting…" : projectEnquiry.submitLabel}
             </Button>

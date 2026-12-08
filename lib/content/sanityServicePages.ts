@@ -1,5 +1,6 @@
 import type { PortableTextBlock } from "@portabletext/react";
 
+import { servicePageTag, servicePagesTag } from "@/lib/sanity/cacheTags";
 import { sanityClient } from "@/lib/sanity/client";
 import { SERVICE_PAGES_QUERY, SERVICE_PAGE_BY_SLUG_QUERY } from "@/lib/sanity/queries";
 
@@ -15,6 +16,8 @@ export type ServicePageContent = {
   sections?: Array<{ heading: string; body: PortableTextBlock[]; image?: string; imageAlt?: string }>;
   seoTitle?: string;
   seoDescription?: string;
+  /** ISO timestamp of the last CMS edit, used for the sitemap. */
+  updatedAt?: string;
 };
 
 function isUsableSlug(slug?: string): slug is string {
@@ -24,7 +27,7 @@ function isUsableSlug(slug?: string): slug is string {
 export async function getPublishedServicePages(): Promise<ServicePageContent[]> {
   if (!sanityClient) return [];
   try {
-    const pages = await sanityClient.fetch<ServicePageContent[]>(SERVICE_PAGES_QUERY, {}, { next: { revalidate: 300, tags: ["sanity:servicePages"] } });
+    const pages = await sanityClient.fetch<ServicePageContent[]>(SERVICE_PAGES_QUERY, {}, { next: { revalidate: 300, tags: [servicePagesTag] } });
     return (pages || []).filter((page) => isUsableSlug(page.slug) && Boolean(page.title) && Boolean(page.summary));
   } catch (error) {
     console.error("Sanity service pages could not be loaded.", error);
@@ -35,7 +38,7 @@ export async function getPublishedServicePages(): Promise<ServicePageContent[]> 
 export async function getServicePage(slug: string): Promise<ServicePageContent | null> {
   if (!sanityClient || !isUsableSlug(slug)) return null;
   try {
-    return await sanityClient.fetch<ServicePageContent | null>(SERVICE_PAGE_BY_SLUG_QUERY, { slug }, { next: { revalidate: 300, tags: [`sanity:servicePage:${slug}`] } });
+    return await sanityClient.fetch<ServicePageContent | null>(SERVICE_PAGE_BY_SLUG_QUERY, { slug }, { next: { revalidate: 300, tags: [servicePageTag(slug)] } });
   } catch (error) {
     console.error("Sanity service page could not be loaded.", error);
     return null;

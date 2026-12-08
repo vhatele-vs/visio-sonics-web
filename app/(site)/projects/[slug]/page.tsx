@@ -41,11 +41,15 @@ export async function generateMetadata({
   }
 
   return pageMetadata({
-    title: project.title,
-    description: project.summary,
+    title: project.seoTitle || project.title,
+    description: project.seoDescription || project.summary,
     path: `/projects/${project.slug}`,
+    socialTitle: project.title,
     type: "article",
-    image: { url: project.heroImage, alt: `${project.title} — ${project.category}` },
+    image: {
+      url: project.heroImage,
+      alt: project.heroImageAlt || `${project.title} — ${project.category}`,
+    },
   });
 }
 
@@ -67,6 +71,7 @@ export default async function ProjectPage({
         title={project.title}
         description={project.summary}
         image={project.heroImage}
+        imageAlt={project.heroImageAlt}
       />
 
       <EditorialIntro
@@ -106,7 +111,7 @@ export default async function ProjectPage({
                   </div>
 
                   {room.image ? (
-                    <div className={`relative aspect-[4/3] overflow-hidden rounded-sm border border-white/10 ${index % 2 ? "md:order-1" : ""}`}>
+                    <div className={`relative aspect-4/3 overflow-hidden rounded-sm border border-white/10 ${index % 2 ? "md:order-1" : ""}`}>
                       <Image
                         src={room.image}
                         alt={room.imageAlt || room.room}
@@ -135,10 +140,10 @@ export default async function ProjectPage({
         <section className="border-t border-white/10 py-20" aria-label="Project gallery">
           <div className="site-container grid gap-6 md:grid-cols-2">
             {project.gallery.map((image, index) => (
-              <div key={`${image}-${index}`} className="relative aspect-[4/3] overflow-hidden rounded-sm border border-white/10">
+              <div key={`${image}-${index}`} className="relative aspect-4/3 overflow-hidden rounded-sm border border-white/10">
                 <Image
                   src={image}
-                  alt={`${project.title} — view ${index + 1}`}
+                  alt={project.galleryAlts?.[index] || `${project.title} — view ${index + 1}`}
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"

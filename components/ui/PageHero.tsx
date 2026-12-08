@@ -12,6 +12,8 @@ export interface PageHeroProps {
   title: string;
   description?: string;
   image?: string;
+  /** Describes the photograph. Leave empty when it is purely decorative, so screen readers do not repeat the heading. */
+  imageAlt?: string;
   children?: ReactNode;
 }
 
@@ -20,18 +22,19 @@ export default function PageHero({
   title,
   description,
   image,
+  imageAlt = "",
   children,
 }: PageHeroProps) {
   return (
     <Section
       spacing="hero"
-      className="relative overflow-hidden border-b border-[var(--vs-border)] bg-background text-foreground"
+      className="relative overflow-hidden border-b border-(--vs-border) bg-background text-foreground"
     >
       {image && (
         <>
           <Image
             src={image}
-            alt={title}
+            alt={imageAlt}
             fill
             priority
             sizes="100vw"
