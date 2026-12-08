@@ -36,12 +36,23 @@ jobs:
             fi
           done
 
+      # pg_dump must be the same major version as (or newer than) the Neon
+      # server, otherwise it refuses to dump. Ubuntu's default client can be older,
+      # so install from the PostgreSQL apt repository. Set PG_MAJOR to the major
+      # version shown in the Neon console.
       - name: Install PostgreSQL client
         shell: bash
+        env:
+          PG_MAJOR: "17"
         run: |
           set -euo pipefail
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
           sudo apt-get update
-          sudo apt-get install -y postgresql-client
+          sudo apt-get install -y "postgresql-client-${PG_MAJOR}"
+          "/usr/lib/postgresql/${PG_MAJOR}/bin/pg_dump" --version
+          echo "/usr/lib/postgresql/${PG_MAJOR}/bin" >> "$GITHUB_PATH"
 
       - name: Ensure AWS CLI v2 is available
         shell: bash
@@ -61,21 +72,26 @@ jobs:
           umask 077
           mkdir -p "$RUNNER_TEMP/neon-backup"
           stamp="$(date -u +'%Y-%m-%dT%H-%M-%SZ')"
-          dump="$RUNNER_TEMP/neon-backup/visio-sonics-${stamp}.dump.gz"
+          dump="$RUNNER_TEMP/neon-backup/visio-sonics-${stamp}.dump"
 
           # Use Neon's direct (non-pooled) connection string for reliable pg_dump behaviour.
-          pg_dump --format=custom --no-owner --no-acl "$DATABASE_URL" | gzip -9 > "$dump"
+          # The custom format is already compressed, so no extra gzip step is needed.
+          pg_dump --format=custom --compress=9 --no-owner --no-acl --file="$dump" "$DATABASE_URL"
           test -s "$dump"
-          gzip -t "$dump"
+          # Fails if the archive is truncated or unreadable.
+          pg_restore --list "$dump" > /dev/null
 
           export AWS_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID"
           export AWS_SECRET_ACCESS_KEY="$R2_SECRET_ACCESS_KEY"
           export AWS_DEFAULT_REGION=auto
+          # Recent AWS CLI v2 releases add checksum headers that R2 rejects.
+          export AWS_REQUEST_CHECKSUM_CALCULATION=when_required
+          export AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
 
           aws s3 cp "$dump" \
-            "s3://${R2_BUCKET}/neon/${stamp}.dump.gz" \
+            "s3://${R2_BUCKET}/neon/${stamp}.dump" \
             --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
             --only-show-errors
 
           rm -f "$dump"
-          echo "Backup uploaded: neon/${stamp}.dump.gz"
+          echo "Backup uploaded: neon/${stamp}.dump"
