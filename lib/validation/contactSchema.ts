@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { projectTypes } from "@/lib/content/projectTypes";
+
 export const contactSchema = z.object({
   name: z
     .string()
@@ -8,8 +10,8 @@ export const contactSchema = z.object({
 
   email: z
     .string()
-    .email("Invalid email address")
-    .max(254, "Email is too long"), // RFC 5321 max length
+    .max(254, "Email is too long") // RFC 5321 max length
+    .pipe(z.email("Invalid email address")),
 
   phone: z
     .string()
@@ -18,11 +20,9 @@ export const contactSchema = z.object({
     .optional()
     .or(z.literal("")),
 
-  projectType: z
-    .string()
-    .max(100, "Project type is too long")
-    .optional()
-    .or(z.literal("")),
+  // Must match the HubSpot `project_type` dropdown; any other value would make
+  // HubSpot reject the whole contact and lose the lead.
+  projectType: z.enum(projectTypes, "Please choose a project type from the list").optional().or(z.literal("")),
 
   message: z
     .string()

@@ -1,13 +1,17 @@
 import type { ProjectEnquiry } from "@/lib/validation/contactSchema";
+import {
+  HUBSPOT_CONTACTS_URL,
+  HUBSPOT_DEALS_URL,
+  describeError,
+  describeFailure,
+  hubspotFetch,
+  responseId,
+} from "./client";
 
-const HUBSPOT_CONTACTS_URL = "https://api.hubapi.com/crm/v3/objects/contacts";
-const HUBSPOT_DEALS_URL = "https://api.hubapi.com/crm/v3/objects/deals";
+export type HubSpotRecords = { contactId?: string; dealId?: string };
 
-function contactProperties(enquiry: ProjectEnquiry) {
+function projectProperties(enquiry: ProjectEnquiry) {
   return {
-    firstname: enquiry.name,
-    email: enquiry.email,
-    ...(enquiry.phone ? { phone: enquiry.phone } : {}),
     project_type: enquiry.projectType || "",
     project_location: enquiry.location || "",
     project_timeline: enquiry.timeline || "",
@@ -15,38 +19,25 @@ function contactProperties(enquiry: ProjectEnquiry) {
   };
 }
 
-/**
- * Reads only HubSpot's error metadata so setup problems (missing property,
- * scope, or service key) are diagnosable without writing enquiry content to logs.
- */
-async function describeFailure(response: Response): Promise<string> {
-  try {
-    const body = (await response.json()) as {
-      category?: string;
-      message?: string;
-      errors?: Array<{ category?: string; message?: string }>;
-    };
-    const details = [
-      body.category,
-      body.message,
-      ...(body.errors ?? []).flatMap((error) => [error.category, error.message]),
-    ]
-      .filter((value): value is string => Boolean(value))
-      .join(" | ");
-
-    return (details || `HTTP ${response.status}`).slice(0, 300);
-  } catch {
-    return `HTTP ${response.status}`;
-  }
+function newContactProperties(enquiry: ProjectEnquiry) {
+  return {
+    firstname: enquiry.name,
+    email: enquiry.email,
+    ...(enquiry.phone ? { phone: enquiry.phone } : {}),
+    ...projectProperties(enquiry),
+  };
 }
 
-async function responseId(response: Response): Promise<string | undefined> {
-  try {
-    const body = (await response.json()) as { id?: string };
-    return typeof body.id === "string" ? body.id : undefined;
-  } catch {
-    return undefined;
-  }
+/**
+ * An existing contact keeps its stored name and email: a form submission is
+ * unauthenticated, so it may refresh project details but must never rewrite
+ * who the contact is.
+ */
+function existingContactProperties(enquiry: ProjectEnquiry) {
+  return {
+    ...(enquiry.phone ? { phone: enquiry.phone } : {}),
+    ...projectProperties(enquiry),
+  };
 }
 
 /**
@@ -54,13 +45,8 @@ async function responseId(response: Response): Promise<string | undefined> {
  * A failure here is logged but does not fail the enquiry: the contact is the
  * part that must never be lost.
  */
-async function createDeal(
-  enquiry: ProjectEnquiry,
-  contactId: string,
-  headers: Record<string, string>,
-  signal: AbortSignal,
-) {
-  if (process.env.HUBSPOT_CREATE_DEALS === "false") return;
+async function createDeal(enquiry: ProjectEnquiry, contactId: string, headers: Record<string, string>) {
+  if (process.env.HUBSPOT_CREATE_DEALS === "false") return undefined;
 
   const properties: Record<string, string> = {
     dealname: `${enquiry.name} — ${enquiry.projectType || "Project Enquiry"}`.slice(0, 255),
@@ -75,7 +61,7 @@ async function createDeal(
   if (enquiry.timeline) properties.project_timeline = enquiry.timeline;
 
   try {
-    const response = await fetch(HUBSPOT_DEALS_URL, {
+    const response = await hubspotFetch(HUBSPOT_DEALS_URL, {
       method: "POST",
       headers,
       body: JSON.stringify({
@@ -87,21 +73,35 @@ async function createDeal(
           },
         ],
       }),
-      signal,
     });
 
     if (!response.ok) {
       console.error(`HubSpot deal creation failed: ${await describeFailure(response)}`);
-      return;
+      return undefined;
     }
 
     return await responseId(response);
-  } catch {
-    console.error("HubSpot deal creation request failed.");
+  } catch (error) {
+    console.error(`HubSpot deal creation request failed: ${describeError(error)}`);
+    return undefined;
   }
 }
 
-export async function submitHubSpotProjectEnquiry(enquiry: ProjectEnquiry) {
+async function withDeal(
+  enquiry: ProjectEnquiry,
+  contactId: string | undefined,
+  headers: Record<string, string>,
+): Promise<HubSpotRecords> {
+  const dealId = contactId ? await createDeal(enquiry, contactId, headers) : undefined;
+  return { contactId, dealId };
+}
+
+/**
+ * Saves a website enquiry in HubSpot (contact plus deal). Returns the record
+ * ids, or false when the contact could not be saved so the caller can fall back
+ * to another delivery channel.
+ */
+export async function submitHubSpotProjectEnquiry(enquiry: ProjectEnquiry): Promise<HubSpotRecords | false> {
   const accessToken = process.env.HUBSPOT_ACCESS_TOKEN?.trim();
   if (!accessToken) {
     console.error("HubSpot project enquiry could not be submitted: HUBSPOT_ACCESS_TOKEN is not configured.");
@@ -112,38 +112,30 @@ export async function submitHubSpotProjectEnquiry(enquiry: ProjectEnquiry) {
     Authorization: `Bearer ${accessToken}`,
     "Content-Type": "application/json",
   };
-  const properties = contactProperties(enquiry);
-  const signal = AbortSignal.timeout(8000);
 
   try {
-    const createResponse = await fetch(HUBSPOT_CONTACTS_URL, {
+    const createResponse = await hubspotFetch(HUBSPOT_CONTACTS_URL, {
       method: "POST",
       headers,
-      body: JSON.stringify({ properties }),
-      signal,
+      body: JSON.stringify({ properties: newContactProperties(enquiry) }),
     });
 
     if (createResponse.ok) {
-      const contactId = await responseId(createResponse);
-      const dealId = contactId ? await createDeal(enquiry, contactId, headers, signal) : undefined;
-      return { contactId, dealId };
+      return withDeal(enquiry, await responseId(createResponse), headers);
     }
 
-    // A repeat enquiry should refresh the existing contact's project details
-    // instead of failing on HubSpot's duplicate-email conflict.
+    // A repeat enquiry refreshes the existing contact's project details instead
+    // of failing on HubSpot's duplicate-email conflict.
     if (createResponse.status === 409) {
       const contactUrl = `${HUBSPOT_CONTACTS_URL}/${encodeURIComponent(enquiry.email)}?idProperty=email`;
-      const updateResponse = await fetch(contactUrl, {
+      const updateResponse = await hubspotFetch(contactUrl, {
         method: "PATCH",
         headers,
-        body: JSON.stringify({ properties }),
-        signal,
+        body: JSON.stringify({ properties: existingContactProperties(enquiry) }),
       });
 
       if (updateResponse.ok) {
-        const contactId = await responseId(updateResponse);
-        const dealId = contactId ? await createDeal(enquiry, contactId, headers, signal) : undefined;
-        return { contactId, dealId };
+        return withDeal(enquiry, await responseId(updateResponse), headers);
       }
 
       console.error(`HubSpot project enquiry update failed: ${await describeFailure(updateResponse)}`);
@@ -152,8 +144,8 @@ export async function submitHubSpotProjectEnquiry(enquiry: ProjectEnquiry) {
 
     console.error(`HubSpot project enquiry creation failed: ${await describeFailure(createResponse)}`);
     return false;
-  } catch {
-    console.error("HubSpot project enquiry request failed.");
+  } catch (error) {
+    console.error(`HubSpot project enquiry request failed: ${describeError(error)}`);
     return false;
   }
 }

@@ -4,6 +4,8 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { submitProjectEnquiry } from "@/app/actions/projectEnquiry";
 import { projectEnquiry } from "@/lib/content/contact";
+import { projectTypes } from "@/lib/content/projectTypes";
+import { TurnstileWidget, resetTurnstile } from "./TurnstileWidget";
 
 import {
   Container,
@@ -42,6 +44,7 @@ export default function ProjectEnquiry() {
     } catch {
       setStatus("We couldn’t confirm receipt of your enquiry. Please try again.");
     } finally {
+      resetTurnstile();
       setPending(false);
     }
   }
@@ -120,24 +123,11 @@ export default function ProjectEnquiry() {
                 <option value="" disabled>
                   Select project type
                 </option>
-                <option value="Luxury Residence">
-                  Luxury Residence
-                </option>
-                <option value="Commercial">
-                  Commercial
-                </option>
-                <option value="Boardroom">
-                  Boardroom
-                </option>
-                <option value="Hospitality">
-                  Hospitality
-                </option>
-                <option value="Private Cinema">
-                  Private Cinema
-                </option>
-                <option value="Other">
-                  Other
-                </option>
+                {projectTypes.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -201,6 +191,8 @@ export default function ProjectEnquiry() {
                 I have read the <Link href="/privacy" className="text-white underline decoration-white/40 underline-offset-4 transition-colors hover:text-[var(--vs-accent)]">Privacy Notice</Link> and understand that Visio Sonics will use the information I provide to respond to this project enquiry.
               </label>
             </div>
+
+            <TurnstileWidget />
 
             <Button
               type="submit"

@@ -33,6 +33,8 @@ The setup script creates the properties on contacts and deals; the test scripts 
 
 Optional internal enquiry alert: set `RESEND_API_KEY` and `RESEND_ENQUIRY_FROM` (an address on a verified Resend domain). After HubSpot saves the lead, the form sends a short alert with record links to `hello@visiosonics.co.za`. It runs after the response and never blocks or fails the form. `GET /api/health` is available for Better Stack or any uptime monitor.
 
+Spam and lead protection: the form uses a honeypot, a Cloudflare Turnstile challenge (`NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`; create the widget in Cloudflare and set both in Vercel), a per-IP rate limit, and a duplicate-submission guard. HubSpot calls retry on 429/5xx, and if HubSpot still cannot save the contact the full enquiry is emailed to the studio inbox through Resend. Without the Turnstile keys the form still works but is protected only by the honeypot and rate limit. The rate limit and duplicate guard are in-memory per server instance, so treat them as a speed bump, not a guarantee. Project types live in `lib/content/projectTypes.ts` and must match the HubSpot `project_type` dropdown.
+
 The form requires acknowledgement of the privacy notice before submission. The notice at `/privacy` is a starting disclosure, not a legal opinion or proof of POPIA compliance. Before launch, confirm actual hosting/subprocessor locations, lawful basis and purpose, retention/deletion process, cross-border safeguards, operator agreements, Information Officer obligations, the data-subject request workflow, and the exact wording with South African privacy counsel. Do not treat enquiry acknowledgement as consent to unrelated marketing.
 
 ## Sanity CMS
