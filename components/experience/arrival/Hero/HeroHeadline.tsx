@@ -1,20 +1,12 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { heroContent } from "./hero.data";
 
 export default function HeroHeadline() {
   return (
-    <motion.h1
+    <h1
       aria-label={heroContent.headline.join(" ")}
-      initial={{ opacity: 0, y: 28 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        delay: 0.1,
-        duration: 0.9,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      style={{ "--vs-delay": "0.1s", "--vs-rise": "28px" } as React.CSSProperties}
       className="
+        vs-rise
         max-w-4xl
         font-display
         font-normal
@@ -29,6 +21,6 @@ export default function HeroHeadline() {
           {line}
         </span>
       ))}
-    </motion.h1>
+    </h1>
   );
 }

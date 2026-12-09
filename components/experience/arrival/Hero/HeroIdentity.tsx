@@ -1,24 +1,13 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 import { heroContent } from "./hero.data";
 
 export default function HeroIdentity() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: 0.8,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-    >
+    <div className="vs-rise">
       <div className="inline-flex items-center gap-3 sm:gap-4">
 
         <span
           aria-hidden="true"
-          className="h-px w-12 sm:w-16 bg-[var(--vs-accent)]"
+          className="h-px w-12 sm:w-16 bg-(--vs-accent)"
         />
 
         <span
@@ -27,7 +16,7 @@ export default function HeroIdentity() {
             uppercase
             tracking-[0.45em]
             sm:tracking-[0.55em]
-            text-[var(--vs-accent)]
+            text-(--vs-accent)
           "
         >
           {heroContent.eyebrow}
@@ -35,10 +24,10 @@ export default function HeroIdentity() {
 
         <span
           aria-hidden="true"
-          className="h-px w-10 sm:w-12 bg-[var(--vs-accent)]"
+          className="h-px w-10 sm:w-12 bg-(--vs-accent)"
         />
 
       </div>
-    </motion.div>
+    </div>
   );
 }

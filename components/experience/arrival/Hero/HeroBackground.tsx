@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 
 export default function HeroBackground() {
@@ -11,7 +9,8 @@ export default function HeroBackground() {
           src="/images/home/hero.webp"
           alt="Luxury architectural residence"
           fill
-          priority
+          preload
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-center"
         />

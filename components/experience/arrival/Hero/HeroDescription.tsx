@@ -1,5 +1,3 @@
-"use client";
-
 import { heroContent } from "./hero.data";
 
 export default function HeroDescription() {

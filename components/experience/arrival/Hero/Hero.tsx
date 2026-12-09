@@ -1,5 +1,3 @@
-"use client";
-
 import HeroBackground from "./HeroBackground";
 import HeroIdentity from "./HeroIdentity";
 import HeroHeadline from "./HeroHeadline";

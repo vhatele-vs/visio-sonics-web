@@ -138,12 +138,47 @@
     margin-inline: auto;
     padding-inline: clamp(1.5rem, 4vw, 4rem);
   }
+
+  /*
+   * Entrance animation for the home hero. It is pure CSS so it starts on first
+   * paint instead of waiting for JavaScript to load and hydrate, which kept the
+   * headline invisible and delayed the largest contentful paint.
+   * --vs-rise sets the travel distance, --vs-delay the start delay.
+   */
+  .vs-rise {
+    animation: vs-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--vs-delay, 0s) both;
+  }
+
+  .vs-fade {
+    animation: vs-fade 1s ease var(--vs-delay, 0s) both;
+  }
+}
+
+@keyframes vs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--vs-rise, 24px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vs-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

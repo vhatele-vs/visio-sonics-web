@@ -1,5 +1,3 @@
-"use client";
-
 import Hero from "./Hero/Hero";
 
 export default function ArrivalRoom() {
