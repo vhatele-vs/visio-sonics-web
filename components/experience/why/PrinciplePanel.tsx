@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion/Reveal";
 
 import type { Principle } from "./why.data";
 
@@ -49,16 +47,7 @@ export default function PrinciplePanel({
           ].join(" ")}
         >
 
-          <motion.div
-            initial={{ opacity: 0, x: reverse ? 40 : -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{
-              duration: 0.8,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="xl:col-span-3"
-          >
+          <Reveal className="xl:col-span-3" x={reverse ? 40 : -40}>
             <span
               aria-hidden="true"
               className="
@@ -73,20 +62,10 @@ export default function PrinciplePanel({
             >
               {number}
             </span>
-          </motion.div>
+          </Reveal>
 
 
-          <motion.div
-            initial={{ opacity: 0, x: reverse ? -40 : 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{
-              delay: 0.15,
-              duration: 0.8,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="xl:col-span-9"
-          >
+          <Reveal className="xl:col-span-9" x={reverse ? -40 : 40} delay={0.15}>
 
             <span
               className="
@@ -149,7 +128,7 @@ export default function PrinciplePanel({
               "
             />
 
-          </motion.div>
+          </Reveal>
 
         </div>
 

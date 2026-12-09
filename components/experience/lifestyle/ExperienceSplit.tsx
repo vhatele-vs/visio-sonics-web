@@ -1,9 +1,8 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
 import Image from "next/image";
-import { Pause, Play, RotateCcw } from "lucide-react";
+
+import { Reveal } from "@/components/motion/Reveal";
+
+import ExperienceFilm from "./ExperienceFilm";
 
 type ExperienceSplitProps = {
   eyebrow: string;
@@ -24,81 +23,6 @@ export default function ExperienceSplit({
   video,
   reverse = false,
 }: ExperienceSplitProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const hasStarted = useRef(false);
-  const [videoFailed, setVideoFailed] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [hasEnded, setHasEnded] = useState(false);
-
-  const showVideo = Boolean(video) && !videoFailed;
-
-  useEffect(() => {
-    const element = videoRef.current;
-    if (!showVideo || !element) return;
-
-    // Set the live muted property for browsers that gate autoplay on it.
-    element.muted = true;
-
-    let inView = false;
-    let playRequest: Promise<void> | undefined;
-
-    const startInView = () => {
-      if (!inView || document.hidden || hasStarted.current || playRequest) return;
-
-      // Let the browser start playback when it can, and request it directly too.
-      element.autoplay = true;
-      const request = element.play();
-      playRequest = request;
-      void request.catch(() => {
-        if (playRequest === request && element.paused) setIsPlaying(false);
-      }).finally(() => {
-        if (playRequest === request) playRequest = undefined;
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        inView = entries[entries.length - 1].isIntersecting;
-        if (inView) {
-          startInView();
-          return;
-        }
-
-        element.autoplay = false;
-        element.pause();
-        if (element.currentTime !== 0) element.currentTime = 0;
-        playRequest = undefined;
-        hasStarted.current = false;
-        setIsPlaying(false);
-        setHasEnded(false);
-      },
-      { threshold: 0 },
-    );
-
-    observer.observe(element);
-    element.addEventListener("canplay", startInView);
-    document.addEventListener("visibilitychange", startInView);
-    return () => {
-      observer.disconnect();
-      element.removeEventListener("canplay", startInView);
-      document.removeEventListener("visibilitychange", startInView);
-    };
-  }, [showVideo]);
-
-  function togglePlayback() {
-    const element = videoRef.current;
-    if (!element) return;
-
-    hasStarted.current = true;
-    element.autoplay = false;
-    if (element.paused) {
-      if (element.ended) element.currentTime = 0;
-      element.play().catch(() => setIsPlaying(false));
-    } else {
-      element.pause();
-    }
-  }
-
   return (
     <section className="relative overflow-hidden bg-background">
       <div className="site-container py-(--vs-editorial-space) ">
@@ -112,25 +36,7 @@ export default function ExperienceSplit({
 
           {/* Editorial Content */}
 
-          <motion.div
-            initial={{
-              opacity: 0,
-              x: reverse ? 40 : -40,
-            }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.35,
-            }}
-            transition={{
-              duration: 0.8,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="xl:col-span-5"
-          >
+          <Reveal className="xl:col-span-5" x={reverse ? 40 : -40}>
 
             <span
               className="
@@ -182,31 +88,12 @@ export default function ExperienceSplit({
               {description}
             </p>
 
-          </motion.div>
+          </Reveal>
 
 
           {/* Architectural Image / Film */}
 
-          <motion.div
-            initial={{
-              opacity: 0,
-              x: reverse ? -40 : 40,
-            }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.35,
-            }}
-            transition={{
-              delay: 0.15,
-              duration: 0.8,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="xl:col-span-7"
-          >
+          <Reveal className="xl:col-span-7" x={reverse ? -40 : 40} delay={0.15}>
 
             <div
               className="
@@ -217,40 +104,8 @@ export default function ExperienceSplit({
               "
             >
 
-              {video && !videoFailed ? (
-                <video
-                  ref={videoRef}
-                  src={video}
-                  muted
-                  playsInline
-                  preload="metadata"
-                  disablePictureInPicture
-                  aria-hidden="true"
-                  tabIndex={-1}
-                  onError={() => setVideoFailed(true)}
-                  onPlaying={(event) => {
-                    if (event.currentTarget.paused) return;
-                    hasStarted.current = true;
-                    event.currentTarget.autoplay = false;
-                    setHasEnded(false);
-                    setIsPlaying(true);
-                  }}
-                  onPause={(event) => {
-                    if (event.currentTarget.paused) setIsPlaying(false);
-                  }}
-                  onEnded={(event) => {
-                    if (!event.currentTarget.ended) return;
-                    setIsPlaying(false);
-                    setHasEnded(true);
-                  }}
-                  className="
-                    absolute
-                    inset-0
-                    h-full
-                    w-full
-                    object-cover
-                  "
-                />
+              {video ? (
+                <ExperienceFilm src={video} />
               ) : image ? (
                 <Image
                   src={image}
@@ -268,11 +123,7 @@ export default function ExperienceSplit({
                     hover:scale-[1.03]
                   "
                 />
-              ) : (
-                <p role="status" className="absolute inset-0 grid place-items-center text-sm text-muted">
-                  The morning film is unavailable.
-                </p>
-              )}
+              ) : null}
 
 
               <div
@@ -284,6 +135,7 @@ export default function ExperienceSplit({
                   from-black/15
                   via-transparent
                   to-transparent
+                  pointer-events-none
                 "
               />
 
@@ -297,55 +149,13 @@ export default function ExperienceSplit({
                   ring-1
                   ring-inset
                   ring-white/10
+                  pointer-events-none
                 "
               />
 
-              {showVideo ? (
-                <button
-                  type="button"
-                  onClick={togglePlayback}
-                  aria-label={hasEnded ? "Replay film" : isPlaying ? "Pause film" : "Play film"}
-                  className="
-                    absolute
-                    bottom-4
-                    right-4
-                    z-10
-                    flex
-                    h-10
-                    min-w-10
-                    gap-2
-                    items-center
-                    justify-center
-                    rounded-full
-                    border
-                    border-white/20
-                    bg-black/40
-                    text-white
-                    backdrop-blur
-                    px-3
-                    text-xs
-                    transition-colors
-                    duration-300
-                    hover:border-(--vs-accent)
-                    hover:text-(--vs-accent)
-                    focus-visible:outline-none
-                    focus-visible:ring-2
-                    focus-visible:ring-(--vs-accent)
-                  "
-                >
-                  {hasEnded ? (
-                    <><RotateCcw size={15} aria-hidden="true" />Replay</>
-                  ) : isPlaying ? (
-                    <Pause size={15} aria-hidden="true" />
-                  ) : (
-                    <Play size={15} aria-hidden="true" />
-                  )}
-                </button>
-              ) : null}
-
             </div>
 
-          </motion.div>
+          </Reveal>
 
         </div>
 

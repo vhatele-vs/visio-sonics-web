@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion/Reveal";
 
 interface ExperienceTransitionProps {
   title: string;
@@ -16,19 +14,7 @@ export default function ExperienceTransition({
 
       <div className="mx-auto max-w-[1200px] px-8 py-32 md:px-14 lg:py-40 xl:px-24">
 
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{
-            once: true,
-            amount: 0.35,
-          }}
-          transition={{
-            duration: 0.8,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="text-center"
-        >
+        <Reveal className="text-center" y={32}>
 
           <div
             aria-hidden="true"
@@ -83,7 +69,7 @@ export default function ExperienceTransition({
             "
           />
 
-        </motion.div>
+        </Reveal>
 
       </div>
 

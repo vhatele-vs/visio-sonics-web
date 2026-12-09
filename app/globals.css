@@ -152,6 +152,30 @@
   .vs-fade {
     animation: vs-fade 1s ease var(--vs-delay, 0s) both;
   }
+
+  /*
+   * Scroll reveal (see components/motion/Reveal.tsx). Hidden until the element
+   * is scrolled into view, then eased in once. Visible without scripting.
+   */
+  .vs-reveal {
+    opacity: 0;
+    transform: translate3d(var(--vs-x, 0px), var(--vs-y, 0px), 0) scaleX(var(--vs-sx, 1));
+    transition:
+      opacity var(--vs-dur, 0.8s) cubic-bezier(0.22, 1, 0.36, 1) var(--vs-delay, 0s),
+      transform var(--vs-dur, 0.8s) cubic-bezier(0.22, 1, 0.36, 1) var(--vs-delay, 0s);
+  }
+
+  .vs-reveal[data-in] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (scripting: none) {
+  .vs-reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes vs-rise {
@@ -181,5 +205,6 @@
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }

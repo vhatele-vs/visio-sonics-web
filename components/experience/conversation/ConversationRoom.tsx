@@ -1,30 +1,5 @@
-"use client";
-
-import { motion } from "framer-motion";
-import type { Transition } from "framer-motion";
-
+import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui";
-
-const luxuryEase: Transition["ease"] = [0.22, 1, 0.36, 1];
-
-const reveal = {
-  initial: {
-    opacity: 0,
-    y: 24,
-  },
-  whileInView: {
-    opacity: 1,
-    y: 0,
-  },
-  viewport: {
-    once: true,
-    margin: "-100px",
-  },
-  transition: {
-    duration: 0.8,
-    ease: luxuryEase,
-  },
-};
 
 export default function ConversationRoom() {
   return (
@@ -65,8 +40,11 @@ export default function ConversationRoom() {
 
           {/* Eyebrow */}
 
-          <motion.span
-            {...reveal}
+          <Reveal
+            as="span"
+            y={24}
+            margin="-100px"
+            amount={0}
             className="
               block
               text-[11px]
@@ -76,43 +54,37 @@ export default function ConversationRoom() {
             "
           >
             Begin the Conversation
-          </motion.span>
+          </Reveal>
 
 
           {/* Divider */}
 
-          <motion.div
-            aria-hidden="true"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.8,
-              delay: 0.15,
-              ease: luxuryEase,
-            }}
-            style={{
-              transformOrigin: "left center",
-            }}
+          <Reveal
+            aria-hidden
+            scaleX={0}
+            delay={0.15}
+            amount={0}
             className="
               mt-6
               h-px
               w-24
+              origin-left
               bg-white/10
             "
-          />
+          >
+            {null}
+          </Reveal>
 
 
           {/* Heading */}
 
-          <motion.h2
-            {...reveal}
-            transition={{
-              duration: 0.8,
-              delay: 0.1,
-              ease: luxuryEase,
-            }}
+          <Reveal
+            as="h2"
             id="conversation-title"
+            y={24}
+            delay={0.1}
+            margin="-100px"
+            amount={0}
             className="
               mt-12
               max-w-5xl
@@ -129,18 +101,17 @@ export default function ConversationRoom() {
             home begins with
             <br />
             one conversation.
-          </motion.h2>
+          </Reveal>
 
 
           {/* Supporting copy */}
 
-          <motion.p
-            {...reveal}
-            transition={{
-              duration: 0.8,
-              delay: 0.2,
-              ease: luxuryEase,
-            }}
+          <Reveal
+            as="p"
+            y={24}
+            delay={0.2}
+            margin="-100px"
+            amount={0}
             className="
               mt-10
               max-w-3xl
@@ -155,18 +126,16 @@ export default function ConversationRoom() {
             From the earliest stages of a project, we work alongside the people
             shaping the space—bringing architecture, technology and experience
             together before complexity ever reaches the surface.
-          </motion.p>
+          </Reveal>
 
 
           {/* Call to Action */}
 
-          <motion.div
-            {...reveal}
-            transition={{
-              duration: 0.8,
-              delay: 0.3,
-              ease: luxuryEase,
-            }}
+          <Reveal
+            y={24}
+            delay={0.3}
+            margin="-100px"
+            amount={0}
             className="mt-10 flex md:mt-12"
           >
             <Button
@@ -176,7 +145,7 @@ export default function ConversationRoom() {
               Begin a Conversation
               <span aria-hidden="true"> →</span>
             </Button>
-          </motion.div>
+          </Reveal>
 
         </div>
 

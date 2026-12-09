@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion/Reveal";
 
 const phases = [
   {
@@ -44,25 +42,12 @@ export default function EngineeringMethod() {
         <div className="grid gap-10 md:grid-cols-5">
 
           {phases.map((phase, index) => (
-            <motion.div
+            <Reveal
               key={phase.number}
-              initial={{
-                opacity: 0,
-                y: 24,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{
-                once: true,
-                amount: 0.3,
-              }}
-              transition={{
-                delay: index * 0.08,
-                duration: 0.7,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              y={24}
+              amount={0.3}
+              delay={index * 0.08}
+              duration={0.7}
             >
 
               <span
@@ -100,7 +85,7 @@ export default function EngineeringMethod() {
                 {phase.description}
               </p>
 
-            </motion.div>
+            </Reveal>
           ))}
 
         </div>

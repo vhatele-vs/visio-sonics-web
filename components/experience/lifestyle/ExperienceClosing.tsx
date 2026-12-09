@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion/Reveal";
 
 interface ExperienceClosingProps {
   title: string;
@@ -18,16 +16,7 @@ export default function ExperienceClosing({
 
       <div className="site-container relative py-(--vs-editorial-space) ">
 
-        <motion.div
-          initial={{ opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{
-            duration: 0.8,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="max-w-5xl"
-        >
+        <Reveal className="max-w-5xl" y={36}>
 
           <div
             aria-hidden="true"
@@ -62,20 +51,10 @@ export default function ExperienceClosing({
             {description}
           </p>
 
-        </motion.div>
+        </Reveal>
 
 
-        <motion.div
-          initial={{ opacity: 0, scaleX: 0.85 }}
-          whileInView={{ opacity: 1, scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{
-            delay: 0.2,
-            duration: 0.8,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="mt-24 origin-left"
-        >
+        <Reveal className="mt-24 origin-left" scaleX={0.85} delay={0.2} amount={0}>
           <div
             aria-hidden="true"
             className="
@@ -87,18 +66,12 @@ export default function ExperienceClosing({
               to-transparent
             "
           />
-        </motion.div>
+        </Reveal>
 
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{
-            delay: 0.35,
-            duration: 0.8,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+        <Reveal
+          amount={0}
+          delay={0.35}
           className="
             mt-12
             flex
@@ -117,7 +90,7 @@ export default function ExperienceClosing({
             Engineering
           </p>
 
-        </motion.div>
+        </Reveal>
 
       </div>
     </section>

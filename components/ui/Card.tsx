@@ -1,18 +1,13 @@
-"use client";
-
-import { motion } from "framer-motion";
 import type { HTMLAttributes } from "react";
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   hover?: boolean;
-  animated?: boolean;
 }
 
 export default function Card({
   children,
   hover = true,
-  animated = false,
   className = "",
   ...props
 }: CardProps) {
@@ -31,32 +26,6 @@ export default function Card({
   ]
     .filter(Boolean)
     .join(" ");
-
-  if (animated) {
-    return (
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 24,
-        }}
-        whileInView={{
-          opacity: 1,
-          y: 0,
-        }}
-        viewport={{
-          once: true,
-          amount: 0.2,
-        }}
-        transition={{
-          duration: 0.5,
-          ease: "easeOut",
-        }}
-        className={styles}
-      >
-        {children}
-      </motion.div>
-    );
-  }
 
   return (
     <div

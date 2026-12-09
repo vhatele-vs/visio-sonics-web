@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion/Reveal";
 
 interface WhyClosingProps {
   eyebrow?: string;
@@ -34,13 +32,7 @@ export default function WhyClosing({
           "
       >
 
-        <motion.div
-          initial={{ opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.8 }}
-          className="max-w-5xl"
-        >
+        <Reveal className="max-w-5xl" y={36}>
 
           <span
             className="
@@ -89,16 +81,10 @@ export default function WhyClosing({
             {description}
           </p>
 
-        </motion.div>
+        </Reveal>
 
 
-        <motion.div
-          initial={{ opacity: 0, scaleX: 0.85 }}
-          whileInView={{ opacity: 1, scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.25, duration: 0.8 }}
-          className="mt-24 origin-left"
-        >
+        <Reveal className="mt-24 origin-left" scaleX={0.85} delay={0.25} amount={0}>
           <div
             aria-hidden="true"
             className="
@@ -110,14 +96,12 @@ export default function WhyClosing({
               to-transparent
             "
           />
-        </motion.div>
+        </Reveal>
 
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.8 }}
+        <Reveal
+          amount={0}
+          delay={0.4}
           className="
             mt-12
             flex
@@ -136,7 +120,7 @@ export default function WhyClosing({
             Begin the Conversation
           </p>
 
-        </motion.div>
+        </Reveal>
 
       </div>
 

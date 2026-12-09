@@ -1,9 +1,6 @@
-"use client";
-
-import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
-import { fadeUp } from "@/lib/animation/motion";
+import { Reveal } from "./Reveal";
 
 interface FadeUpProps {
   children: ReactNode;
@@ -11,26 +8,10 @@ interface FadeUpProps {
   delay?: number;
 }
 
-export default function FadeUp({
-  children,
-  className,
-  delay = 0,
-}: FadeUpProps) {
+export default function FadeUp({ children, className, delay = 0 }: FadeUpProps) {
   return (
-    <motion.div
-      className={className}
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{
-        once: true,
-        amount: 0.2,
-      }}
-      transition={{
-        delay,
-      }}
-    >
+    <Reveal className={className} delay={delay} y={32} amount={0.2}>
       {children}
-    </motion.div>
+    </Reveal>
   );
 }

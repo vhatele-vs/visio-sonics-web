@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion/Reveal";
 
 interface ExperienceHeroProps {
   eyebrow: string;
@@ -20,15 +18,7 @@ export default function ExperienceHero({
 
       <div className="site-container relative py-(--vs-editorial-space) ">
 
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{
-            duration: 0.8,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-        >
+        <Reveal y={32}>
           <span className="text-[11px] uppercase tracking-[0.55em] text-(--vs-accent)">
             {eyebrow}
           </span>
@@ -37,20 +27,16 @@ export default function ExperienceHero({
             aria-hidden="true"
             className="mt-6 h-px w-24 bg-white/10"
           />
-        </motion.div>
+        </Reveal>
 
 
         <div className="h-28 lg:h-40" />
 
 
-        <motion.h2
-          initial={{ opacity: 0, y: 42 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{
-            duration: 0.9,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+        <Reveal
+          as="h2"
+          y={42}
+          duration={0.9}
           className="
             max-w-6xl
             text-[clamp(2.8rem,5vw,5.8rem)]
@@ -61,21 +47,17 @@ export default function ExperienceHero({
           "
         >
           {title}
-        </motion.h2>
+        </Reveal>
 
 
         <div className="h-16 lg:h-20" />
 
 
-        <motion.p
-          initial={{ opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{
-            delay: 0.15,
-            duration: 0.9,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+        <Reveal
+          as="p"
+          y={36}
+          delay={0.15}
+          duration={0.9}
           className="
             max-w-2xl
             text-lg
@@ -84,7 +66,7 @@ export default function ExperienceHero({
           "
         >
           {description}
-        </motion.p>
+        </Reveal>
 
       </div>
     </section>

@@ -1,5 +1,3 @@
-"use client";
-
 import PrincipleGrid from "./PrincipleGrid";
 import WhyClosing from "./WhyClosing";
 
