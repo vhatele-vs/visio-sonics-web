@@ -30,7 +30,7 @@ export default function SplitFeature({
           }`}
         >
           <FadeUp>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)]">
+            <div className="relative aspect-4/3 overflow-hidden rounded-lg">
               <Image
                 src={image}
                 alt={imageAlt}
@@ -43,7 +43,7 @@ export default function SplitFeature({
 
           <FadeUp delay={0.15}>
             <div className="max-w-xl">
-              <p className="text-xs uppercase tracking-[0.35em] text-[var(--vs-accent)]">
+              <p className="text-xs uppercase tracking-[0.35em] text-(--vs-accent)">
                 {eyebrow}
               </p>
 
@@ -51,7 +51,7 @@ export default function SplitFeature({
                 {title}
               </h2>
 
-              <p className="mt-8 text-lg leading-9 text-[var(--vs-text-muted)]">
+              <p className="mt-8 text-lg leading-9 text-(--vs-text-muted)">
                 {body}
               </p>
             </div>

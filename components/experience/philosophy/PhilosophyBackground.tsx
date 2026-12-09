@@ -4,7 +4,7 @@ export default function PhilosophyBackground() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0"
     >
-      <div className="absolute inset-0 bg-[var(--vs-background)]" />
+      <div className="absolute inset-0 bg-(--vs-background)" />
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_60%_30%,rgba(255,255,255,0.035),transparent_55%)]" />
 

@@ -17,14 +17,14 @@ export default function Card({
   ...props
 }: CardProps) {
   const styles = [
-    "rounded-[var(--vs-radius)]",
+    "rounded-(--vs-radius)",
     "border border-white/10",
     "bg-surface",
     "p-6 sm:p-8",
     "transition-all duration-300",
 
     hover
-      ? "hover:border-[var(--vs-accent)] hover:bg-surface-raised"
+      ? "hover:border-(--vs-accent) hover:bg-surface-raised"
       : "",
 
     className,

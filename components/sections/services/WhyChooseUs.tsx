@@ -19,9 +19,9 @@ export default function WhyChooseUs() {
           {whyChooseUs.items.map((item, index) => (
             <article
               key={item.title}
-              className="bg-[var(--vs-background)] p-8 lg:p-10"
+              className="bg-(--vs-background) p-8 lg:p-10"
             >
-              <span className="mb-10 block text-sm font-medium tracking-[0.2em] text-[var(--vs-accent)]">
+              <span className="mb-10 block text-sm font-medium tracking-[0.2em] text-(--vs-accent)">
                 {String(index + 1).padStart(2, "0")}
               </span>
 

@@ -16,7 +16,7 @@ export default function ExperienceClosing({
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--vs-accent)_5%,transparent),transparent_75%)]" />
 
-      <div className="site-container relative py-[var(--vs-editorial-space)] ">
+      <div className="site-container relative py-(--vs-editorial-space) ">
 
         <motion.div
           initial={{ opacity: 0, y: 36 }}
@@ -82,7 +82,7 @@ export default function ExperienceClosing({
               h-px
               w-full
               bg-gradient-to-r
-              from-[var(--vs-accent)]/70
+              from-(--vs-accent)/70
               via-white/10
               to-transparent
             "
@@ -113,7 +113,7 @@ export default function ExperienceClosing({
             Intelligent Living • Invisible Technology
           </p>
 
-          <p className="text-sm uppercase tracking-[0.3em] text-[var(--vs-accent)]">
+          <p className="text-sm uppercase tracking-[0.3em] text-(--vs-accent)">
             Engineering
           </p>
 

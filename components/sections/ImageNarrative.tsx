@@ -30,7 +30,7 @@ export default function ImageNarrative({
     <Section>
       <Container>
         <FadeUp>
-          <div className="relative overflow-hidden rounded-[var(--radius-lg)]">
+          <div className="relative overflow-hidden rounded-lg">
             <div className="relative aspect-[16/9]">
               <Image
                 src={image}
@@ -44,7 +44,7 @@ export default function ImageNarrative({
 
               <div className="absolute inset-x-0 bottom-0 p-8 md:p-16">
                 <div className={`max-w-3xl ${alignment}`}>
-                  <p className="text-xs uppercase tracking-[0.35em] text-[var(--vs-accent)]">
+                  <p className="text-xs uppercase tracking-[0.35em] text-(--vs-accent)">
                     {eyebrow}
                   </p>
 

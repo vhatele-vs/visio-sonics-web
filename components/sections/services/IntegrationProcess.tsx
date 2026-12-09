@@ -21,7 +21,7 @@ export default function IntegrationProcess() {
               key={step.number}
               className="grid gap-6 py-8 md:grid-cols-[120px_280px_1fr] md:items-start"
             >
-              <span className="text-sm font-medium tracking-[0.2em] text-[var(--vs-accent)]">
+              <span className="text-sm font-medium tracking-[0.2em] text-(--vs-accent)">
                 {step.number}
               </span>
 

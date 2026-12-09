@@ -38,7 +38,7 @@ export default function PrinciplePanel({
       <div
         className="site-container
           relative
-          py-[var(--vs-editorial-space)]
+          py-(--vs-editorial-space)
           "
       >
 
@@ -93,7 +93,7 @@ export default function PrinciplePanel({
                 text-[11px]
                 uppercase
                 tracking-[0.55em]
-                text-[var(--vs-accent)]
+                text-(--vs-accent)
               "
             >
               Principle {number}
@@ -144,7 +144,7 @@ export default function PrinciplePanel({
                 h-px
                 w-32
                 bg-gradient-to-r
-                from-[var(--vs-accent)]/60
+                from-(--vs-accent)/60
                 to-transparent
               "
             />

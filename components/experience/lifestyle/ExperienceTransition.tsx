@@ -78,7 +78,7 @@ export default function ExperienceTransition({
               w-40
               bg-gradient-to-r
               from-transparent
-              via-[var(--vs-accent)]
+              via-(--vs-accent)
               to-transparent
             "
           />

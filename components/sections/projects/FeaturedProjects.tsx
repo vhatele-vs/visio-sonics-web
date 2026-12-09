@@ -62,7 +62,7 @@ export default async function FeaturedProjects() {
 
             <Card key={project.id}>
 
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+              <div className="relative aspect-4/3 overflow-hidden rounded-2xl">
 
                 <Image
                   src={project.image}

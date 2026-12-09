@@ -12,7 +12,7 @@ export default function EngineeringRoom() {
         relative
         isolate
         overflow-hidden
-        bg-[var(--vs-background)]
+        bg-(--vs-background)
       "
     >
       <EngineeringBackground />

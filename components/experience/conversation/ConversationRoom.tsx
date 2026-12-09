@@ -57,7 +57,7 @@ export default function ConversationRoom() {
           flex
           min-h-[85vh]
           items-center
-          py-[var(--vs-editorial-space)]
+          py-(--vs-editorial-space)
           "
       >
 
@@ -72,7 +72,7 @@ export default function ConversationRoom() {
               text-[11px]
               uppercase
               tracking-[0.55em]
-              text-[var(--vs-accent)]
+              text-(--vs-accent)
             "
           >
             Begin the Conversation

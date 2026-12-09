@@ -19,7 +19,7 @@ export default function PrincipleGrid() {
 
       <div
         className="site-container
-          pt-[var(--vs-editorial-space)]
+          pt-(--vs-editorial-space)
           "
       >
 
@@ -47,7 +47,7 @@ export default function PrincipleGrid() {
               text-[11px]
               uppercase
               tracking-[0.55em]
-              text-[var(--vs-accent)]
+              text-(--vs-accent)
             "
           >
             The Difference

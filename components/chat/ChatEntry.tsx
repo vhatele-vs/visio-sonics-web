@@ -59,7 +59,7 @@ export default function ChatEntry() {
           className="absolute bottom-full right-0 mb-3 w-[min(20rem,calc(100vw-2.5rem))] rounded-2xl border border-white/10 bg-background/95 p-2 shadow-[0_24px_70px_rgba(0,0,0,0.55)] backdrop-blur-xl"
         >
           <div className="flex items-center justify-between px-3 pb-2 pt-2">
-            <p className="text-[10px] uppercase tracking-[0.30em] text-[var(--vs-accent)]">
+            <p className="text-[10px] uppercase tracking-[0.30em] text-(--vs-accent)">
               Direct Message
             </p>
             <button
@@ -85,12 +85,12 @@ export default function ChatEntry() {
                     href={channel.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-start gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-white/[0.05] focus-visible:bg-white/[0.05]"
+                    className="flex items-start gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-white/5 focus-visible:bg-white/5"
                   >
                     <Icon
                       size={18}
                       aria-hidden="true"
-                      className="mt-0.5 shrink-0 text-[var(--vs-accent)]"
+                      className="mt-0.5 shrink-0 text-(--vs-accent)"
                     />
                     <span>
                       <span className="block text-sm text-white">{channel.label}</span>
@@ -112,7 +112,7 @@ export default function ChatEntry() {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls="chat-entry-panel"
-        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-background/80 px-5 py-3 text-[11px] uppercase tracking-[0.20em] text-white backdrop-blur-xl transition-colors duration-300 hover:border-[var(--vs-accent)] hover:text-[var(--vs-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vs-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--vs-background)]"
+        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-background/80 px-5 py-3 text-[11px] uppercase tracking-[0.20em] text-white backdrop-blur-xl transition-colors duration-300 hover:border-(--vs-accent) hover:text-(--vs-accent) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--vs-accent) focus-visible:ring-offset-2 focus-visible:ring-offset-(--vs-background)"
       >
         <MessageCircle size={16} aria-hidden="true" />
         Message

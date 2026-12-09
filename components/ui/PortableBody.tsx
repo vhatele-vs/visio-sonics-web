@@ -15,7 +15,7 @@ const components: PortableTextComponents = {
       <h4 className="mt-8 text-sm font-medium uppercase tracking-[0.20em] text-white">{children}</h4>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="mt-10 border-l border-[var(--vs-accent)] pl-6 font-display text-2xl font-light italic leading-relaxed text-white">
+      <blockquote className="mt-10 border-l border-(--vs-accent) pl-6 font-display text-2xl font-light italic leading-relaxed text-white">
         {children}
       </blockquote>
     ),
@@ -41,7 +41,7 @@ const components: PortableTextComponents = {
 
       return <a
         href={href}
-        className="text-white underline decoration-white/40 underline-offset-4 transition-colors hover:text-[var(--vs-accent)]"
+        className="text-white underline decoration-white/40 underline-offset-4 transition-colors hover:text-(--vs-accent)"
         rel="noreferrer"
       >
         {children}

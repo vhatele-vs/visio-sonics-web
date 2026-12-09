@@ -21,16 +21,16 @@ const spacingMap = {
     "py-[calc(var(--vs-section-space)*0.75)]",
 
   default:
-    "py-[var(--vs-section-space)]",
+    "py-(--vs-section-space)",
 
   editorial:
-    "py-[var(--vs-editorial-space)]",
+    "py-(--vs-editorial-space)",
 
   showcase:
-    "py-[var(--vs-editorial-space)]",
+    "py-(--vs-editorial-space)",
 
   hero:
-    "pt-[var(--vs-hero-top)] pb-[var(--vs-section-space)]",
+    "pt-(--vs-hero-top) pb-(--vs-section-space)",
 };
 
 export default function Section({

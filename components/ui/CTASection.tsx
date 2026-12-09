@@ -33,7 +33,7 @@ export default function CTASection({
   return (
     <Section
       spacing="editorial"
-      className="border-y border-[var(--vs-border)] bg-surface text-foreground"
+      className="border-y border-(--vs-border) bg-surface text-foreground"
     >
       <Container
         className="text-center"

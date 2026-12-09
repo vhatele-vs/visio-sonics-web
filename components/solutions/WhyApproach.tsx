@@ -51,7 +51,7 @@ export default function WhyApproach() {
 
             <FadeUp delay={0.2}>
 
-              <div className="mt-8 h-px w-24 bg-[var(--vs-accent)]" />
+              <div className="mt-8 h-px w-24 bg-(--vs-accent)" />
 
             </FadeUp>
 

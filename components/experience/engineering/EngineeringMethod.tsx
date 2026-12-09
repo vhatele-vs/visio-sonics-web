@@ -69,7 +69,7 @@ export default function EngineeringMethod() {
                 className="
                   text-xs
                   tracking-[0.35em]
-                  text-[var(--vs-accent)]
+                  text-(--vs-accent)
                 "
               >
                 {phase.number}
@@ -82,7 +82,7 @@ export default function EngineeringMethod() {
                   text-lg
                   font-light
                   tracking-[-0.02em]
-                  text-[var(--vs-text)]
+                  text-(--vs-text)
                 "
               >
                 {phase.title}
@@ -94,7 +94,7 @@ export default function EngineeringMethod() {
                   mt-4
                   text-sm
                   leading-relaxed
-                  text-[var(--vs-text-muted)]
+                  text-(--vs-text-muted)
                 "
               >
                 {phase.description}

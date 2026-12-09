@@ -23,7 +23,7 @@ export default function FeatureList({
       <Container>
         <FadeUp>
           <div className="max-w-3xl">
-            <p className="text-xs uppercase tracking-[0.35em] text-[var(--vs-accent)]">
+            <p className="text-xs uppercase tracking-[0.35em] text-(--vs-accent)">
               {eyebrow}
             </p>
 
@@ -41,7 +41,7 @@ export default function FeatureList({
                   {item.title}
                 </h3>
 
-                <p className="mt-5 leading-8 text-[var(--vs-text-muted)]">
+                <p className="mt-5 leading-8 text-(--vs-text-muted)">
                   {item.description}
                 </p>
               </article>

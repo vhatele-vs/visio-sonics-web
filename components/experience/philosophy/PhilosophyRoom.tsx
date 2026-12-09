@@ -11,7 +11,7 @@ export default function PhilosophyRoom() {
         isolate
         min-h-screen
         overflow-hidden
-        bg-[var(--vs-background)]
+        bg-(--vs-background)
       "
     >
       <Philosophy />

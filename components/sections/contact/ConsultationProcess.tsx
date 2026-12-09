@@ -34,7 +34,7 @@ export default function ConsultationProcess() {
                   h-3
                   w-3
                   rounded-full
-                  bg-[var(--vs-accent)]
+                  bg-(--vs-accent)
                   ring-8
                   ring-black
                   md:-left-[41px]

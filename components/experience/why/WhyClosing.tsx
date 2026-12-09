@@ -47,7 +47,7 @@ export default function WhyClosing({
               text-[11px]
               uppercase
               tracking-[0.55em]
-              text-[var(--vs-accent)]
+              text-(--vs-accent)
             "
           >
             {eyebrow}
@@ -105,7 +105,7 @@ export default function WhyClosing({
               h-px
               w-full
               bg-gradient-to-r
-              from-[var(--vs-accent)]/70
+              from-(--vs-accent)/70
               via-white/10
               to-transparent
             "
@@ -132,7 +132,7 @@ export default function WhyClosing({
             Architecture • Engineering • Invisible Technology
           </p>
 
-          <p className="text-sm uppercase tracking-[0.3em] text-[var(--vs-accent)]">
+          <p className="text-sm uppercase tracking-[0.3em] text-(--vs-accent)">
             Begin the Conversation
           </p>
 

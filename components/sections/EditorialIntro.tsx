@@ -23,7 +23,7 @@ export default function EditorialIntro({
     <Section>
       <Container>
         <div className={`max-w-4xl ${alignment}`}>
-          <p className="text-xs uppercase tracking-[0.35em] text-[var(--vs-accent)]">
+          <p className="text-xs uppercase tracking-[0.35em] text-(--vs-accent)">
             {eyebrow}
           </p>
 
@@ -31,7 +31,7 @@ export default function EditorialIntro({
             {title}
           </h2>
 
-          <p className="mt-8 text-lg leading-9 text-[var(--vs-text-muted)]">
+          <p className="mt-8 text-lg leading-9 text-(--vs-text-muted)">
             {body}
           </p>
         </div>

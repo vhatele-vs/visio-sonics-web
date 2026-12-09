@@ -43,7 +43,7 @@ export default function HeroBackground() {
           inset-0
           opacity-[0.035]
           bg-[linear-gradient(rgba(255,255,255,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.12)_1px,transparent_1px)]
-          bg-[size:90px_90px]
+          bg-size-[90px_90px]
         "
       />
     </>

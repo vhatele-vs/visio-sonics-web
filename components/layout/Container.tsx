@@ -8,9 +8,9 @@ interface ContainerProps {
 }
 
 const sizes = {
-  narrow: "max-w-[var(--vs-container-narrow)]",
-  default: "max-w-[var(--vs-container)]",
-  wide: "max-w-[var(--vs-container-wide)]",
+  narrow: "max-w-(--vs-container-narrow)",
+  default: "max-w-(--vs-container)",
+  wide: "max-w-(--vs-container-wide)",
   full: "max-w-none",
 };
 

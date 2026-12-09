@@ -43,24 +43,24 @@ type ButtonProps =
 
 const variants = {
   primary: cn(
-    "bg-[var(--vs-accent)]",
-    "text-[var(--vs-on-accent)]",
-    "hover:bg-[var(--vs-accent-hover)]",
+    "bg-(--vs-accent)",
+    "text-(--vs-on-accent)",
+    "hover:bg-(--vs-accent-hover)",
     "hover:-translate-y-0.5",
     "active:translate-y-0"
   ),
 
   secondary: cn(
     "border border-white/15",
-    "bg-white/[0.03]",
+    "bg-white/3",
     "text-white",
-    "hover:border-[var(--vs-accent)]",
-      "hover:bg-white/[0.06]"
+    "hover:border-(--vs-accent)",
+      "hover:bg-white/6"
   ),
 
   ghost: cn(
     "text-white/80",
-    "hover:text-[var(--vs-accent)]"
+    "hover:text-(--vs-accent)"
   ),
 };
 
@@ -84,9 +84,9 @@ const baseStyles = cn(
   "hover:-translate-y-0.5",
   "focus-visible:outline-none",
   "focus-visible:ring-2",
-  "focus-visible:ring-[var(--vs-accent)]",
+  "focus-visible:ring-(--vs-accent)",
   "focus-visible:ring-offset-2",
-  "focus-visible:ring-offset-[var(--vs-background)]",
+  "focus-visible:ring-offset-(--vs-background)",
   "disabled:pointer-events-none",
   "disabled:opacity-50"
 );

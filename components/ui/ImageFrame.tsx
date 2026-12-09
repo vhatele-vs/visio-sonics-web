@@ -14,7 +14,7 @@ interface ImageFrameProps {
 
 const aspectStyles = {
   square: "aspect-square",
-  wide: "aspect-[16/10]",
+  wide: "aspect-16/10",
   cinematic: "aspect-[16/9]",
 };
 
@@ -29,7 +29,7 @@ export default function ImageFrame({
     <div
       className={cn(
         "group relative overflow-hidden rounded-3xl",
-        "border border-white/10 bg-white/[0.02]",
+        "border border-white/10 bg-white/2",
         aspectStyles[aspect],
         className
       )}

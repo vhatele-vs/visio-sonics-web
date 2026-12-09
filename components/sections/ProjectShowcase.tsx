@@ -25,7 +25,7 @@ export default function ProjectShowcase({
       <Container>
         <FadeUp>
           <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)]">
+            <div className="relative aspect-4/3 overflow-hidden rounded-lg">
               <Image
                 src={image}
                 alt={title}
@@ -36,7 +36,7 @@ export default function ProjectShowcase({
             </div>
 
             <div className="max-w-xl">
-              <p className="text-xs uppercase tracking-[0.35em] text-[var(--vs-accent)]">
+              <p className="text-xs uppercase tracking-[0.35em] text-(--vs-accent)">
                 Featured Project
               </p>
 
@@ -48,13 +48,13 @@ export default function ProjectShowcase({
                 {location}
               </p>
 
-              <p className="mt-8 leading-8 text-[var(--vs-text-muted)]">
+              <p className="mt-8 leading-8 text-(--vs-text-muted)">
                 {description}
               </p>
 
               <Link
                 href={href}
-                className="mt-10 inline-flex items-center gap-3 text-sm uppercase tracking-[0.25em] transition hover:text-[var(--vs-accent)]"
+                className="mt-10 inline-flex items-center gap-3 text-sm uppercase tracking-[0.25em] transition hover:text-(--vs-accent)"
               >
                 View Case Study →
               </Link>

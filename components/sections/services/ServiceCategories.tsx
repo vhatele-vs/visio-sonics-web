@@ -19,11 +19,11 @@ export default function ServiceCategories() {
           {serviceCategories.items.map((service) => (
             <article
               key={service.title}
-              className="bg-[var(--vs-background)] p-8 transition-colors duration-300 hover:bg-[var(--vs-surface)]"
+              className="bg-(--vs-background) p-8 transition-colors duration-300 hover:bg-(--vs-surface)"
             >
               <div className="flex min-h-56 flex-col justify-between">
                 <div>
-                  <p className="mb-8 text-sm font-medium tracking-[0.2em] text-[var(--vs-accent)]">
+                  <p className="mb-8 text-sm font-medium tracking-[0.2em] text-(--vs-accent)">
                     {service.icon}
                   </p>
 

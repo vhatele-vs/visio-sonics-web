@@ -18,7 +18,7 @@ export default function ExperienceHero({
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,color-mix(in_srgb,var(--vs-accent)_6%,transparent),transparent_72%)]" />
 
-      <div className="site-container relative py-[var(--vs-editorial-space)] ">
+      <div className="site-container relative py-(--vs-editorial-space) ">
 
         <motion.div
           initial={{ opacity: 0, y: 32 }}
@@ -29,7 +29,7 @@ export default function ExperienceHero({
             ease: [0.22, 1, 0.36, 1],
           }}
         >
-          <span className="text-[11px] uppercase tracking-[0.55em] text-[var(--vs-accent)]">
+          <span className="text-[11px] uppercase tracking-[0.55em] text-(--vs-accent)">
             {eyebrow}
           </span>
 

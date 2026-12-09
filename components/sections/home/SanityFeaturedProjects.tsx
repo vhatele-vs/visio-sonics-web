@@ -31,7 +31,7 @@ export default async function SanityFeaturedProjects() {
                   alt={projects[0].title}
                   fill
                   sizes="(min-width: 1280px) 78rem, 92vw"
-                  className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
+                  className="object-cover transition-transform duration-1200 ease-out group-hover:scale-[1.02]"
                 />
               </div>
               <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-8 md:flex-row md:items-end md:justify-between">
@@ -58,13 +58,13 @@ export default async function SanityFeaturedProjects() {
             {projects.slice(0, 3).map((project) => (
               <article key={project.slug} className="group">
                 <Link href={`/projects/${project.slug}`} aria-label={`View ${project.title}`}>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-white/10">
+                  <div className="relative aspect-4/3 overflow-hidden rounded-sm border border-white/10">
                     <Image
                       src={project.heroImage}
                       alt={project.title}
                       fill
                       sizes="(min-width: 1024px) 33vw, 100vw"
-                      className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02]"
+                      className="object-cover transition-transform duration-1200 ease-out group-hover:scale-[1.02]"
                     />
                   </div>
                 </Link>

@@ -16,7 +16,7 @@ export default function SolutionCard({
   const content = (
     <article className="flex h-full flex-col">
 
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-4/3 overflow-hidden">
 
         <Image
           src={solution.image}
@@ -59,7 +59,7 @@ export default function SolutionCard({
             font-medium
             uppercase
             tracking-[0.35em]
-            text-[var(--vs-accent)]
+            text-(--vs-accent)
           "
         >
           {solution.category}
@@ -86,7 +86,7 @@ export default function SolutionCard({
             mt-6
             h-px
             w-14
-            bg-[var(--vs-accent)]
+            bg-(--vs-accent)
           "
         />
 

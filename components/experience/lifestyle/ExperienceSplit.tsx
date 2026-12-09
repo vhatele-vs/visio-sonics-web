@@ -101,7 +101,7 @@ export default function ExperienceSplit({
 
   return (
     <section className="relative overflow-hidden bg-background">
-      <div className="site-container py-[var(--vs-editorial-space)] ">
+      <div className="site-container py-(--vs-editorial-space) ">
 
         <div
           className={[
@@ -137,7 +137,7 @@ export default function ExperienceSplit({
                 text-[11px]
                 uppercase
                 tracking-[0.55em]
-                text-[var(--vs-accent)]
+                text-(--vs-accent)
               "
             >
               {eyebrow}
@@ -211,7 +211,7 @@ export default function ExperienceSplit({
             <div
               className="
                 relative
-                aspect-[16/10]
+                aspect-16/10
                 overflow-hidden
                 rounded-[40px]
               "
@@ -326,11 +326,11 @@ export default function ExperienceSplit({
                     text-xs
                     transition-colors
                     duration-300
-                    hover:border-[var(--vs-accent)]
-                    hover:text-[var(--vs-accent)]
+                    hover:border-(--vs-accent)
+                    hover:text-(--vs-accent)
                     focus-visible:outline-none
                     focus-visible:ring-2
-                    focus-visible:ring-[var(--vs-accent)]
+                    focus-visible:ring-(--vs-accent)
                   "
                 >
                   {hasEnded ? (

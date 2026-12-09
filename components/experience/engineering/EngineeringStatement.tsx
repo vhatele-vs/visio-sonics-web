@@ -14,7 +14,7 @@ export default function EngineeringStatement() {
               font-light
               leading-[0.98]
               tracking-[-0.04em]
-              text-[var(--vs-text)]
+              text-(--vs-text)
             "
           >
             Effortless living is engineered.
@@ -28,7 +28,7 @@ export default function EngineeringStatement() {
               font-light
               leading-[1.05]
               tracking-[-0.035em]
-              text-[var(--vs-text-muted)]
+              text-(--vs-text-muted)
             "
           >
             The complexity should disappear.

@@ -14,7 +14,7 @@ export default function PhilosophyStatement() {
               font-light
               leading-[0.98]
               tracking-[-0.04em]
-              text-[var(--vs-text)]
+              text-(--vs-text)
             "
           >
             Technology should never compete with architecture.
@@ -29,7 +29,7 @@ export default function PhilosophyStatement() {
               font-light
               leading-[1.05]
               tracking-[-0.035em]
-              text-[var(--vs-text-muted)]
+              text-(--vs-text-muted)
             "
           >
             It should disappear into it.
