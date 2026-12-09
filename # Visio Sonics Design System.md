@@ -1,6 +1,6 @@
 # Visio Sonics Design System
 
-This directory contains the design language for the Visio Sonics Platform.
+This file describes the design language for the Visio Sonics Platform.
 
 ## Principles
 
@@ -11,8 +11,11 @@ This directory contains the design language for the Visio Sonics Platform.
 
 ## Architecture
 
-design/
-└── tokens/
+styles/
+├── tokens.css       (palette, container widths, spacing, radius, type scale)
+└── typography.css
+
+app/globals.css maps the tokens to Tailwind v4 theme values (`@theme inline`).
 
 ## Rules
 
