@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import Container from "@/components/layout/Container";
 import Section from "@/components/layout/Section";
+import SocialIcon from "@/components/social/SocialIcon";
 import { socialProfiles } from "@/lib/config/social";
 
 const navigation = [
@@ -97,7 +98,7 @@ export default function Footer() {
               © {new Date().getFullYear()} Visio Sonics. All rights reserved.
             </p>
 
-            <div className="flex gap-6">
+            <div className="flex items-center gap-3">
               {socialProfiles.map((social) => (
                 <a
                   key={social.label}
@@ -105,9 +106,9 @@ export default function Footer() {
                   target="_blank"
                   rel="me noopener noreferrer"
                   aria-label={`Visio Sonics on ${social.label}`}
-                  className="transition-colors duration-300 hover:text-(--vs-accent)"
+                  className="flex size-10 items-center justify-center rounded-full border border-white/10 text-[var(--vs-text-muted)] transition-colors duration-300 hover:border-[var(--vs-accent)] hover:text-[var(--vs-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--vs-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--vs-background)]"
                 >
-                  {social.label}
+                  <SocialIcon name={social.label} className="size-4" />
                 </a>
               ))}
             </div>
