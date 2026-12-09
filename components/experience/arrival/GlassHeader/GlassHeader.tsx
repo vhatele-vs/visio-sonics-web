@@ -7,7 +7,9 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import Container from "@/components/layout/Container";
 import Button from "@/components/ui/Button";
+import SocialIcon from "@/components/social/SocialIcon";
 import { navigation } from "@/lib/content/navigation";
+import { socialProfiles } from "@/lib/config/social";
 
 export default function GlassHeader() {
   const pathname = usePathname();
@@ -79,6 +81,22 @@ export default function GlassHeader() {
             ))}
           </nav>
           <Button href="/contact" fullWidth onClick={closeMenu}>Start a Conversation</Button>
+
+          <div className="mt-8 flex items-center justify-center gap-3 border-t border-(--vs-border) pt-8">
+            {socialProfiles.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-label={`Visio Sonics on ${social.label}`}
+                onClick={closeMenu}
+                className="flex size-11 items-center justify-center rounded-full border border-(--vs-border) text-muted transition-colors duration-300 hover:border-(--vs-accent) hover:text-(--vs-accent) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--vs-accent)"
+              >
+                <SocialIcon name={social.label} className="size-4" />
+              </a>
+            ))}
+          </div>
         </div>
       </dialog>
     </>
