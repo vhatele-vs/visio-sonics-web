@@ -158,21 +158,24 @@
    * is scrolled into view, then eased in once. Visible without scripting.
    */
   .vs-reveal {
-    opacity: 0;
-    transform: translate3d(var(--vs-x, 0px), var(--vs-y, 0px), 0) scaleX(var(--vs-sx, 1));
     transition:
       opacity var(--vs-dur, 0.8s) cubic-bezier(0.22, 1, 0.36, 1) var(--vs-delay, 0s),
       transform var(--vs-dur, 0.8s) cubic-bezier(0.22, 1, 0.36, 1) var(--vs-delay, 0s);
   }
 
-  .vs-reveal[data-in] {
+  .vs-reveal[data-ready] {
+    opacity: 0;
+    transform: translate3d(var(--vs-x, 0px), var(--vs-y, 0px), 0) scaleX(var(--vs-sx, 1));
+  }
+
+  .vs-reveal[data-ready][data-in] {
     opacity: 1;
     transform: none;
   }
 }
 
 @media (scripting: none) {
-  .vs-reveal {
+  .vs-reveal[data-ready] {
     opacity: 1;
     transform: none;
   }

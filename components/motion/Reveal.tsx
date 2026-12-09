@@ -57,6 +57,9 @@ export function Reveal({
     const element = ref.current;
     if (!element) return;
 
+    // Keep server-rendered content visible until the client observer is ready.
+    element.setAttribute("data-ready", "");
+
     if (typeof IntersectionObserver === "undefined") {
       element.setAttribute("data-in", "");
       return;

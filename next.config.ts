@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
     ],
   },
 
-  allowedDevOrigins: ["192.168.0.106"],
+  allowedDevOrigins: ["192.168.0.104", "192.168.0.106", "192.168.0.110"],
 
   async headers() {
     return [

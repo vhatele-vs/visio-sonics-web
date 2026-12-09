@@ -17,13 +17,10 @@ export default function GlassHeader() {
 
   useEffect(() => {
     if (!menuOpen) return;
-    const dialog = dialogRef.current;
     const trigger = triggerRef.current;
     const previousOverflow = document.body.style.overflow;
-    dialog?.showModal();
     document.body.style.overflow = "hidden";
     return () => {
-      dialog?.close();
       document.body.style.overflow = previousOverflow;
       trigger?.focus();
     };
@@ -31,6 +28,16 @@ export default function GlassHeader() {
 
   function isActive(href: string) {
     return href === "/" ? pathname === "/" : pathname.startsWith(href);
+  }
+
+  function openMenu() {
+    dialogRef.current?.showModal();
+    setMenuOpen(true);
+  }
+
+  function closeMenu() {
+    dialogRef.current?.close();
+    setMenuOpen(false);
   }
 
   return (
@@ -50,7 +57,7 @@ export default function GlassHeader() {
               ))}
             </nav>
             <div className="hidden xl:block"><Button href="/contact" size="sm">Start a Conversation</Button></div>
-            <button ref={triggerRef} type="button" onClick={() => setMenuOpen(true)} aria-label="Open navigation" aria-haspopup="dialog" aria-expanded={menuOpen} aria-controls="site-navigation" className="flex h-12 w-12 items-center justify-center rounded-full border border-(--vs-border) text-foreground hover:border-accent xl:hidden">
+            <button ref={triggerRef} type="button" onClick={openMenu} aria-label="Open navigation" aria-haspopup="dialog" aria-expanded={menuOpen} aria-controls="site-navigation" className="flex h-12 w-12 items-center justify-center rounded-full border border-(--vs-border) text-foreground hover:border-accent xl:hidden">
               <Menu size={22} aria-hidden="true" />
             </button>
           </div>
@@ -61,17 +68,17 @@ export default function GlassHeader() {
         <div className="flex min-h-full flex-col p-6 sm:p-8">
           <div className="flex items-center justify-between border-b border-(--vs-border) pb-6">
             <h2 id="navigation-title" className="text-xs uppercase tracking-[0.25em] text-accent">Navigation</h2>
-            <button type="button" onClick={() => setMenuOpen(false)} aria-label="Close navigation" className="flex h-11 w-11 items-center justify-center rounded-full border border-(--vs-border) hover:text-accent"><X size={20} aria-hidden="true" /></button>
+            <button type="button" onClick={closeMenu} aria-label="Close navigation" className="flex h-11 w-11 items-center justify-center rounded-full border border-(--vs-border) hover:text-accent"><X size={20} aria-hidden="true" /></button>
           </div>
           <nav aria-label="Mobile navigation" className="flex flex-1 flex-col gap-6 py-10">
             {navigation.map((item) => (
-              <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} aria-current={isActive(item.href) ? "page" : undefined}
+              <Link key={item.href} href={item.href} onClick={closeMenu} aria-current={isActive(item.href) ? "page" : undefined}
                 className={"font-display text-3xl transition-colors hover:text-accent " + (isActive(item.href) ? "text-accent" : "text-foreground")}>
                 {item.label}
               </Link>
             ))}
           </nav>
-          <Button href="/contact" fullWidth onClick={() => setMenuOpen(false)}>Start a Conversation</Button>
+          <Button href="/contact" fullWidth onClick={closeMenu}>Start a Conversation</Button>
         </div>
       </dialog>
     </>
