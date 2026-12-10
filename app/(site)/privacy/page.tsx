@@ -47,7 +47,7 @@ export default function PrivacyPage() {
             </section>
             <section>
               <h2 className="font-display text-2xl text-white">Cookies and third parties</h2>
-              <p className="mt-4">We use essential technologies required to operate the site. With your consent, we also use our internal analytics cookies to understand which pages are visited, how long visitors spend, and - when an enquiry is submitted - to connect that activity to the contact record in our secure client management platform. This helps us understand client interest and improve the site; it is not used to build advertising profiles.</p>
+              <p className="mt-4">We use essential technologies required to operate the site. With your consent, we also use our secure analytics cookies to understand which pages are visited, how long visitors spend, and - when an enquiry is submitted - to connect that activity to the contact record in our secure client management platform. This helps us understand client interest and improve the site; it is not used to build advertising profiles.</p>
               <p className="mt-4">You can accept or decline analytics in the cookie banner and change your choice at any time through <strong className="font-medium text-white">Cookie preferences</strong> in the footer. Declining does not affect the enquiry form. Our analytics and client-management providers process data under their own terms and privacy documentation. Messaging links open WhatsApp or Messenger; a conversation you start there is handled by that platform under its own terms.</p>
             </section>
             <p className="text-sm"><Link href="/contact" className="text-white underline underline-offset-4">Return to the project enquiry</Link></p>

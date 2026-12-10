@@ -23,9 +23,8 @@ export default function CookieBanner({
 
       <p className="mt-3 text-sm leading-6 text-muted">
         Essential cookies keep the site working. With your permission, we also
-        use our internal analytics to understand which pages are useful and how long
-        visitors spend reading - never for advertising profiles. You can change
-        this at any time.
+        use our secure analytics to understand which pages are useful. You can
+        change this at any time.
       </p>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
