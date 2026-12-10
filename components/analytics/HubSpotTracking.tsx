@@ -5,7 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 import { useConsent } from "@/components/consent/ConsentProvider";
-import { hubspotPortalId, hubspotTrackingEnabled } from "@/lib/config/analytics";
+import {
+  hubspotPortalId,
+  hubspotTrackingEnabled,
+  hubspotTrackingHost,
+} from "@/lib/config/analytics";
 
 type HubSpotWindow = Window & {
   _hsq?: unknown[][];
@@ -33,7 +37,7 @@ export default function HubSpotTracking() {
   return (
     <Script
       id="hs-scripts"
-      src={`https://js.hs-scripts.com/${hubspotPortalId}.js`}
+      src={`https://${hubspotTrackingHost}/${hubspotPortalId}.js`}
       strategy="afterInteractive"
     />
   );
