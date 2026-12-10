@@ -66,11 +66,20 @@ The website does not embed the Studio, so content editors use the separately run
 
 Before launch, confirm the WhatsApp number is enabled on WhatsApp (a landline will not work) and that `m.me/<username>` resolves to the correct Facebook Page — or replace it with the numeric Page ID. There is no messaging SDK, so no additional consent is required, but conversations move to those platforms under their own terms.
 
+## Analytics and consent
+
+- A consent banner loads before any analytics. No HubSpot script is requested until **Accept analytics** is chosen; the choice is stored in `localStorage` and can be changed via **Cookie preferences** in the footer.
+- `components/analytics/HubSpotTracking.tsx` loads the HubSpot tracking code with `next/script` after consent, records client-side route changes, and the enquiry form calls `identify` with the visitor's email after a successful submission so HubSpot can connect the session to the contact.
+- Set the public `NEXT_PUBLIC_HUBSPOT_PORTAL_ID` (not a secret). The code falls back to `149890294`.
+- **Disable HubSpot's own cookie banner** in the portal (Settings → Privacy & Consent → Cookie banner) and let this banner be the single consent source. If HubSpot's banner remains on an opt-in policy, it can block analytics cookies even after the visitor accepts here.
+- Verify tracking in Chrome or Edge. Brave Shields, ad blockers, and privacy extensions can block the script or its cookies even when consent is given.
+- The privacy notice explains HubSpot cookies and withdrawal; have it reviewed with the rest of the notice.
+
 ## DNS, deployment, and external services
 
-Verify Cloudflare DNS, Vercel environment variables and domains, HubSpot notifications, and Sanity dataset ownership in their respective dashboards. The live domain can remain on its coming-soon page while a Vercel preview is tested.
+Verify Cloudflare DNS, Vercel environment variables and domains, HubSpot notifications, and Sanity dataset ownership in their respective dashboards.
 
-If HubSpot chat, analytics, or another third-party script is added, load it with `next/script` using `strategy="afterInteractive"` (chat widgets can use `lazyOnload`), and update `/privacy` plus any required consent controls before activation.
+If another third-party script is added, load it with `next/script` using `strategy="afterInteractive"`, add its origins to `lib/security/csp.ts`, and update `/privacy` plus the consent controls before activation.
 
 ## Security
 

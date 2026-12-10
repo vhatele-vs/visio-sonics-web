@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import Container from "@/components/layout/Container";
 import Section from "@/components/layout/Section";
+import CookiePreferencesButton from "@/components/consent/CookiePreferencesButton";
 import SocialIcon from "@/components/social/SocialIcon";
 import { socialProfiles } from "@/lib/config/social";
 
@@ -96,6 +97,8 @@ export default function Footer() {
           <div className="mt-20 flex flex-col gap-6 border-t border-white/10 pt-8 text-sm text-(--vs-text-muted) md:flex-row md:items-center md:justify-between">
             <p>
               © {new Date().getFullYear()} Visio Sonics. All rights reserved.
+              <span aria-hidden="true"> · </span>
+              <CookiePreferencesButton />
             </p>
 
             <div className="flex items-center gap-3">

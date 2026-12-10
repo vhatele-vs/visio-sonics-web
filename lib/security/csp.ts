@@ -9,15 +9,48 @@
  */
 const TURNSTILE = "https://challenges.cloudflare.com";
 
+const HUBSPOT_SCRIPTS = [
+  "https://js.hs-scripts.com",
+  "https://*.hs-scripts.com",
+  "https://js.hs-analytics.net",
+  "https://*.hs-analytics.net",
+  "https://js.hs-banner.com",
+  "https://*.hs-banner.com",
+  "https://js.hsadspixel.com",
+  "https://*.hsadspixel.com",
+  "https://js.hsleadflows.net",
+  "https://*.hsleadflows.net",
+  "https://js.hscollectedforms.net",
+  "https://*.hscollectedforms.net",
+];
+
+const HUBSPOT_CONNECT = [
+  "https://api.hubapi.com",
+  "https://api.hsforms.com",
+  "https://forms.hsforms.com",
+  "https://*.hubspot.com",
+  "https://*.hs-analytics.net",
+  "https://*.hs-scripts.com",
+  "https://*.hs-banner.com",
+  "https://*.hscollectedforms.net",
+];
+
+const HUBSPOT_IMAGES = [
+  "https://*.hubspot.com",
+  "https://*.hs-scripts.com",
+  "https://*.hs-analytics.net",
+  "https://*.hsadspixel.com",
+];
+
 export function buildContentSecurityPolicy(): string {
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
-    "script-src": ["'self'", "'unsafe-inline'", TURNSTILE],
+    "script-src": ["'self'", "'unsafe-inline'", TURNSTILE, ...HUBSPOT_SCRIPTS],
     "style-src": ["'self'", "'unsafe-inline'"],
-    "img-src": ["'self'", "data:", "blob:"],
+    "img-src": ["'self'", "data:", "blob:", ...HUBSPOT_IMAGES],
     "media-src": ["'self'"],
     "font-src": ["'self'"],
-    "connect-src": ["'self'", TURNSTILE],
+    "connect-src": ["'self'", TURNSTILE, ...HUBSPOT_CONNECT],
     "frame-src": [TURNSTILE],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],

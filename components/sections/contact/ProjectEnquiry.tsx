@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { submitProjectEnquiry } from "@/app/actions/projectEnquiry";
+import { identifyHubSpotVisitor } from "@/lib/analytics/hubspot";
 import { projectEnquiry } from "@/lib/content/contact";
 import { projectTypes } from "@/lib/content/projectTypes";
 import { TurnstileWidget, resetTurnstile } from "./TurnstileWidget";
@@ -34,8 +35,11 @@ export default function ProjectEnquiry() {
     setStatus("");
 
     try {
-      const result = await submitProjectEnquiry(new FormData(form));
+      const formData = new FormData(form);
+      const email = String(formData.get("email") ?? "");
+      const result = await submitProjectEnquiry(formData);
       if (result.success) {
+        identifyHubSpotVisitor(email);
         form.reset();
         setStatus("Thank you. We’ve received your project enquiry.");
       } else {

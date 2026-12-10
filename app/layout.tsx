@@ -7,6 +7,8 @@ import Footer from "@/components/sections/home/Footer";
 import GlassHeader from "@/components/experience/arrival/GlassHeader/GlassHeader";
 import StructuredData from "@/components/seo/StructuredData";
 import ChatEntry from "@/components/chat/ChatEntry";
+import ConsentProvider from "@/components/consent/ConsentProvider";
+import HubSpotTracking from "@/components/analytics/HubSpotTracking";
 import { siteConfig, siteUrl } from "@/lib/config/site";
 
 const inter = Inter({
@@ -131,15 +133,18 @@ export default function RootLayout({
   return (
     <html lang="en-ZA">
       <body className={`${inter.variable} ${fraunces.variable} font-sans`}>
-        <StructuredData />
-        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-100 focus:rounded-full focus:bg-accent focus:px-6 focus:py-3 focus:text-black">
-          Skip to content
-        </a>
-        <GlassHeader />
-        <main id="main-content" tabIndex={-1}>{children}</main>
+        <ConsentProvider>
+          <StructuredData />
+          <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-100 focus:rounded-full focus:bg-accent focus:px-6 focus:py-3 focus:text-black">
+            Skip to content
+          </a>
+          <GlassHeader />
+          <main id="main-content" tabIndex={-1}>{children}</main>
 
-        <Footer />
-        <ChatEntry />
+          <Footer />
+          <ChatEntry />
+          <HubSpotTracking />
+        </ConsentProvider>
       </body>
     </html>
   );
