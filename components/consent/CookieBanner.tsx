@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 
 export default function CookieBanner({
   onAccept,
@@ -23,8 +23,8 @@ export default function CookieBanner({
 
       <p className="mt-3 text-sm leading-6 text-muted">
         Essential cookies keep the site working. With your permission, we also
-        use HubSpot analytics to understand which pages are useful and how long
-        visitors spend reading â€” never for advertising profiles. You can change
+        use our internal analytics to understand which pages are useful and how long
+        visitors spend reading - never for advertising profiles. You can change
         this at any time.
       </p>
 
