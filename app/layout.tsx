@@ -6,7 +6,6 @@ import "./globals.css";
 import Footer from "@/components/sections/home/Footer";
 import GlassHeader from "@/components/experience/arrival/GlassHeader/GlassHeader";
 import StructuredData from "@/components/seo/StructuredData";
-import ChatEntry from "@/components/chat/ChatEntry";
 import ConsentProvider from "@/components/consent/ConsentProvider";
 import HubSpotTracking from "@/components/analytics/HubSpotTracking";
 import { siteConfig, siteUrl } from "@/lib/config/site";
@@ -142,7 +141,6 @@ export default function RootLayout({
           <main id="main-content" tabIndex={-1}>{children}</main>
 
           <Footer />
-          <ChatEntry />
           <HubSpotTracking />
         </ConsentProvider>
       </body>
