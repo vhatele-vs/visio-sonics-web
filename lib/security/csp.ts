@@ -42,6 +42,18 @@ const HUBSPOT_IMAGES = [
   "https://*.hsadspixel.com",
 ];
 
+function sentryConnectOrigins(): string[] {
+  const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
+  if (!dsn) return [];
+
+  try {
+    const url = new URL(dsn);
+    return url.protocol === "https:" ? [url.origin] : [];
+  } catch {
+    return [];
+  }
+}
+
 export function buildContentSecurityPolicy(): string {
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
@@ -50,7 +62,7 @@ export function buildContentSecurityPolicy(): string {
     "img-src": ["'self'", "data:", "blob:", ...HUBSPOT_IMAGES],
     "media-src": ["'self'"],
     "font-src": ["'self'"],
-    "connect-src": ["'self'", TURNSTILE, ...HUBSPOT_CONNECT],
+    "connect-src": ["'self'", TURNSTILE, ...HUBSPOT_CONNECT, ...sentryConnectOrigins()],
     "frame-src": [TURNSTILE],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],

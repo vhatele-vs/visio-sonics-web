@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withSentryConfig } from "@sentry/nextjs/config";
 
 import { buildContentSecurityPolicy } from "./lib/security/csp";
 
@@ -40,4 +41,16 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const sentrySourceMapConfig =
+  process.env.SENTRY_AUTH_TOKEN && process.env.SENTRY_ORG && process.env.SENTRY_PROJECT
+    ? {
+        authToken: process.env.SENTRY_AUTH_TOKEN,
+        org: process.env.SENTRY_ORG,
+        project: process.env.SENTRY_PROJECT,
+      }
+    : { sourcemaps: { upload: false } };
+
+export default withSentryConfig(nextConfig, {
+  silent: true,
+  ...sentrySourceMapConfig,
+});

@@ -14,7 +14,13 @@ export type ChatChannel = {
  * Direct messaging entry points. These are plain links: no chat SDK, no
  * third-party script, and no data leaves the page until the visitor chooses a
  * channel. Update the number or Page username here if they change.
+ *
+ * Off by default. A floating chat launcher is consumer-grade and invites
+ * unqualified conversations; the enquiry form, email and telephone are the
+ * qualified paths. Set NEXT_PUBLIC_CHAT_ENTRY_ENABLED=true to bring it back
+ * for an event or campaign.
  */
+const chatEntryEnabled = process.env.NEXT_PUBLIC_CHAT_ENTRY_ENABLED === "true";
 const allChannels: ChatChannel[] = [
   {
     id: "whatsapp",
@@ -32,4 +38,6 @@ const allChannels: ChatChannel[] = [
   },
 ];
 
-export const chatChannels = allChannels.filter((channel) => Boolean(channel.href));
+export const chatChannels = chatEntryEnabled
+  ? allChannels.filter((channel) => Boolean(channel.href))
+  : [];
